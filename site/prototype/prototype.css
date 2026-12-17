@@ -1,0 +1,2 @@
+/* Prototype-only: the page sits inside a frame, so the root fills it. */
+html, body { min-height: 100%; }

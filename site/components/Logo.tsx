@@ -5,7 +5,11 @@
 export function Logo({ tone = "ivory", height = 30 }: { tone?: "ivory" | "green"; height?: number }) {
   return (
     <img
-      src={tone === "ivory" ? "/brand/unks-logo-ivory.svg" : "/brand/unks-logo-green.svg"}
+      src={
+        tone === "ivory"
+          ? process.env.NEXT_PUBLIC_LOGO_IVORY || "/brand/unks-logo-ivory.svg"
+          : process.env.NEXT_PUBLIC_LOGO_GREEN || "/brand/unks-logo-green.svg"
+      }
       alt="UNK'S"
       height={height}
       style={{ height, width: "auto" }}

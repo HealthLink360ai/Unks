@@ -10,6 +10,7 @@ Next.js 15 + React 19, Supabase, Stripe. Built from the master brief and the bui
 | The house: Arrival, Welcome Hall, Eat, Play, Heal, Building UNK'S | Working. Provisional illustrations, clickable objects, parallax, room transitions, deep links (`?item=`), map, text list of every room's contents |
 | Navigation | Desktop header (Eat. Play. Heal., Shop, Explore, search, account, bag), mobile bottom nav, full menu, building map |
 | The Market | Market, collection page, 5 product pages (3 products, 2 bundles), structured data |
+| 3D product views | Real-time Three.js models of the coffee tin, tea tin and apron (bundles show all pieces). On every product page, in room drawers, and via "View in 3D" on Market tiles. Drag or arrow keys to turn; Three.js loads only when a 3D view opens |
 | Bag | Shared across every room and page, saved in the browser |
 | Checkout | Stripe Checkout route. Server re-checks prices and availability. Needs `STRIPE_SECRET_KEY` |
 | Midnight at Unkle's | Private invite links, RSVP with plus-one and dietary notes, capacity limit with waitlist, address released only after an accepted RSVP, admin list and CSV export |
@@ -30,6 +31,12 @@ public ticketing, email sending, inventory reservation at checkout, Square impor
 - RSVP never signs anyone up for marketing; consent is its own box.
 - No health data is collected. HealthLink360 is an outbound link.
 - The logo files in `public/brand` are **temporary stand-ins**. Replace them with the real brush-script files (same names).
+
+## The single-file HTML prototype
+
+`prototype/dist/unks-flagship-prototype.html` is the whole site in one file (same components,
+routed in the browser, forms answered in the page, no server needed). Open it in any browser.
+Rebuild it after changes with `node prototype/build.mjs`.
 
 ## Run it locally
 

@@ -30,3 +30,21 @@ in `HealthLink360ai/Unks`; scope = M0 + M1 prototype.
 - Kenneth reviews the prototype (creative approval gate).
 - Put the NYE RSVP live once Supabase and Vercel are connected.
 - Milestone 2: The Market for real (inventory ledger in use, Stripe webhooks, order emails, accounts, product admin).
+
+## 2026-12-17 (later) · 3D product views and the HTML prototype
+
+**Asked by Kenneth:** "Where's the HTML?" and 3D views for the store.
+
+**Built**
+- `lib/product3d.ts`: Three.js viewer. Coffee and tea tins (rounded painted metal, brushed gold lid, gold label),
+  the apron (draped cloth with pocket stitching, neck strap, ties, brass grommets), bundles side by side.
+  Drag or arrow keys to turn, slow turntable that pauses on touch, Reset, stops rendering off screen,
+  respects reduced motion, falls back to the illustration if WebGL is unavailable.
+- 3D view by default on product pages and in room drawers (with an Illustration switch); "View in 3D" on Market tiles.
+- `prototype/`: builds the same components into one self-contained HTML file. Also shared as a private claude.ai artifact.
+
+**Fixed**
+- A room reused without remounting could stay invisible after a walk-through transition.
+
+**Verified:** production build passes; 3D renders on desktop and phone with no console errors; prototype tested end to end
+(enter the house, open the coffee in 3D, add to bag, Market 3D view, bundle page, Guest List signup).

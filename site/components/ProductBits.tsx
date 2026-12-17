@@ -13,6 +13,7 @@ import {
 import { track } from "@/lib/analytics";
 import { useBag } from "./BagProvider";
 import { GuestListForm } from "./Forms";
+import { ProductMedia } from "./Product3D";
 
 const COL = { green: "#1B3A2D", burgundy: "#6B1F2A", gold: "#A8874A", goldLight: "#CDB27A", ivory: "#F5F0E8", walnut: "#5A3E2B" };
 
@@ -99,7 +100,7 @@ export function ProductQuick({ product, source }: { product: Product; source: st
   }, [product.slug, source]);
   return (
     <div className="panel product-quick">
-      <ProductArt product={product} size="md" />
+      <ProductMedia product={product} compact />
       <p className="kicker">The Morning Ritual</p>
       <h2>{product.name}</h2>
       <div className="price-row">

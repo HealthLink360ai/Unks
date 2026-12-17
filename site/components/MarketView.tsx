@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { COLLECTIONS, formatPrice, visibleProducts } from "@/lib/catalog";
 import { AvailabilityBadge, ProductArt } from "./ProductBits";
+import { View3DButton } from "./Product3D";
 
 export function MarketView({ collection }: { collection?: string }) {
   const col = COLLECTIONS[0];
@@ -38,6 +39,7 @@ export function MarketView({ collection }: { collection?: string }) {
                 </div>
               </div>
             </Link>
+            <View3DButton slug={p.slug} />
           </article>
         ))}
       </section>
@@ -60,6 +62,7 @@ export function MarketView({ collection }: { collection?: string }) {
                     </div>
                   </div>
                 </Link>
+                <View3DButton slug={p.slug} />
               </article>
             ))}
           </div>

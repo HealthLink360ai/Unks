@@ -24,6 +24,9 @@ export function Room({ slug, intro }: { slug: Scene["slug"]; intro?: React.React
   const itemId = params.get("item");
   const active = scene.hotspots.find((h) => h.id === itemId) ?? null;
 
+  // A new room always arrives fully visible, even when the component is reused.
+  useEffect(() => setLeaving(null), [slug]);
+
   useEffect(() => {
     markMode("explore");
     track("room_viewed", { room: slug });

@@ -1,15 +1,13 @@
 import { Suspense } from "react";
-import { ArrivalRoom } from "@/components/Arrival";
-import { RoomIndex } from "@/components/Room";
+import { HomeEditorial } from "@/components/Editorial";
 import { Footer } from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main id="main" className="house-page">
+    <main id="main" className="page ed-page">
       <Suspense>
-        <ArrivalRoom />
+        <HomeEditorial />
       </Suspense>
-      <RoomIndex slug="arrival" />
       <Footer />
     </main>
   );

@@ -191,7 +191,7 @@ export function Room({ slug, intro }: { slug: Scene["slug"]; intro?: React.React
   );
 }
 
-function HotspotPanel({ hotspot }: { hotspot: Hotspot }) {
+export function HotspotPanel({ hotspot }: { hotspot: Hotspot }) {
   if (hotspot.kind === "product") {
     const p = getProduct(hotspot.target);
     return p ? <ProductQuick product={p} source="room" /> : null;

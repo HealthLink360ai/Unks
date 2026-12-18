@@ -25,8 +25,7 @@ export function SiteChrome() {
   const bag = useBag();
 
   useEffect(() => {
-    document.body.classList.toggle("house", isHouse);
-    if (!isHouse) markMode("direct");
+        if (!isHouse) markMode("direct");
   }, [isHouse]);
 
   useEffect(() => {
@@ -39,13 +38,13 @@ export function SiteChrome() {
       {DEMO_COMMERCE && (
         <div className="proto-banner">Prototype: prices are provisional and checkout runs in test mode.</div>
       )}
-      <header className={`site-header ${isHouse ? "over-scene" : "solid"}`}>
+      <header className={"site-header solid"}>
         <div className="hdr-left">
           <button className="icon-btn hide-desktop" onClick={() => setMenuOpen(true)} aria-label="Open menu">
             <Icon name="menu" />
           </button>
           <Link href="/house" className="hdr-logo" aria-label="UNK'S, go to the Welcome Hall">
-            <Logo tone={isHouse ? "ivory" : "green"} height={44} />
+            <Logo tone="green" height={44} />
           </Link>
           <nav aria-label="Pillars" className="hdr-pillars hide-mobile">
             {PILLARS.map((p) => (
@@ -84,7 +83,7 @@ export function SiteChrome() {
         </div>
       </header>
 
-      <nav className={`bottom-nav hide-desktop ${isHouse ? "dark" : ""}`} aria-label="Main">
+      <nav className={"bottom-nav hide-desktop"} aria-label="Main">
         <button
           onClick={() => {
             setMapOpen(true);
@@ -240,7 +239,7 @@ function HouseMap({ current }: { current: string }) {
       </svg>
       <p className="map-note">Provisional layout. The plan will follow the real building as restoration drawings arrive.</p>
       <ul className="map-list">
-        <li><Link href="/?street=1">The Arrival</Link></li>
+        <li><Link href="/">Home</Link></li>
         {PLAN.map((r) => (
           <li key={r.slug}>
             <Link href={r.href} aria-current={r.slug === currentSlug ? "page" : undefined}>

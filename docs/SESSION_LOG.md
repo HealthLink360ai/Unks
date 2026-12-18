@@ -86,3 +86,12 @@ everything in the earlier open-questions list (Founding Member records, Supabase
 - The Market hero and the Guest List page use the new photos.
 - Old illustrated layers moved to site/design/illustrated-rooms/ (kept, not served).
 - Checks: build OK; axe WCAG 2.2 AA shows 0 violations on 8 pages; prototype test passes (4.0 MB single file).
+
+## 2026-12-17 — Editorial redesign (white space, quiet interactivity)
+- Kenneth asked for more white space, in the spirit of ralphlauren.com, and a cleaner look without the busy interactivity.
+- Home page is now editorial: a full-width storefront hero, an intro statement, the Kitchen feature, a swipeable Morning Ritual product row (quick add on hover), Social Club and Retreat tiles, the NYE band, Building UNK'S, and a Guest List sign-up.
+- Room pages: no hotspots on the photos. Each page now has a clean photo, a centered title, an "In this room" grid (product shots, or close-up crops of the photo centered on each object), and previous/next room cards. The story/event drawers still open from the grid, and ?item= deep links still work.
+- The header is solid ivory everywhere. A room tab bar sits under the header on house pages.
+- Motion: fade-in on scroll, slow zoom on hover, slight hero drift. All of it is off for reduced motion.
+- The immersive Room component is kept in code (components/Room.tsx) but no longer routed.
+- Checks: build OK; axe 0 violations on 7 pages; drawer/Escape and bag tests pass; prototype test passes.

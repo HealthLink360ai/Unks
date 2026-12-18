@@ -16,7 +16,7 @@ import { useBag } from "./BagProvider";
 import { GuestListForm } from "./Forms";
 import { ProductMedia } from "./Product3D";
 
-const PHOTO: Record<string, string> = {
+export const PRODUCT_PHOTO: Record<string, string> = {
   "signature-coffee": "/products/prod-coffee.webp",
   "signature-hibiscus-tea": "/products/prod-tea.webp",
   "signature-apron": "/products/prod-apron.webp",
@@ -29,7 +29,7 @@ export function ProductArt({ product, size = "md" }: { product: Product; size?: 
   return (
     <div className={`product-art art-${size}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={asset(PHOTO[product.slug] ?? PHOTO["signature-coffee"])} alt={`${product.name}, packaging render`} width={1000} height={1250} loading="lazy" decoding="async" />
+      <img src={asset(PRODUCT_PHOTO[product.slug] ?? PRODUCT_PHOTO["signature-coffee"])} alt={`${product.name}, packaging render`} width={1000} height={1250} loading="lazy" decoding="async" />
     </div>
   );
 }

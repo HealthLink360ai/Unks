@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Room, RoomIndex } from "@/components/Room";
+import { RoomEditorial } from "@/components/Editorial";
 import { Footer } from "@/components/Footer";
 import { getScene, type Scene } from "@/lib/scenes";
 
@@ -23,11 +23,10 @@ export default async function RoomPage({ params }: { params: Promise<{ room: str
   if (!(ROOMS as readonly string[]).includes(room)) notFound();
   const slug = room as Scene["slug"];
   return (
-    <main id="main" className="house-page">
+    <main id="main" className="page ed-page">
       <Suspense>
-        <Room slug={slug} />
+        <RoomEditorial slug={slug} />
       </Suspense>
-      <RoomIndex slug={slug} />
       <Footer />
     </main>
   );

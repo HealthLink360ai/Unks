@@ -16,8 +16,7 @@ import { createRoot } from "react-dom/client";
 import { getPath, subscribe } from "./shims/router";
 import { BagProvider } from "@/components/BagProvider";
 import { SiteChrome } from "@/components/SiteChrome";
-import { Room, RoomIndex } from "@/components/Room";
-import { ArrivalRoom } from "@/components/Arrival";
+import { HomeEditorial, RoomEditorial } from "@/components/Editorial";
 import { Footer } from "@/components/Footer";
 import { MarketView } from "@/components/MarketView";
 import { ProductDetail } from "@/components/ProductDetail";
@@ -36,9 +35,8 @@ import "./fake-api";
 
 function House({ slug }: { slug: "welcome" | "eat" | "play" | "heal" | "building" }) {
   return (
-    <main id="main" className="house-page">
-      <Room slug={slug} />
-      <RoomIndex slug={slug} />
+    <main id="main" className="page ed-page">
+      <RoomEditorial slug={slug} />
       <Footer />
     </main>
   );
@@ -70,7 +68,7 @@ function App() {
   const pathname = path.split("?")[0];
   const parts = pathname.split("/").filter(Boolean);
   let view: React.ReactNode;
-  if (pathname === "/") view = <main id="main" className="house-page"><ArrivalRoom /><RoomIndex slug="arrival" /><Footer /></main>;
+  if (pathname === "/") view = <main id="main" className="page ed-page"><HomeEditorial /><Footer /></main>;
   else if (pathname === "/house") view = <House key="welcome" slug="welcome" />;
   else if (parts[0] === "house" && ["eat", "play", "heal", "building"].includes(parts[1])) view = <House key={parts[1]} slug={parts[1] as "eat"} />;
   else if (pathname === "/market") view = <Page><MarketView /></Page>;

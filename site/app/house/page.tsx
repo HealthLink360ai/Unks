@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Room, RoomIndex } from "@/components/Room";
+import { RoomEditorial } from "@/components/Editorial";
 import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
@@ -10,11 +10,10 @@ export const metadata: Metadata = {
 
 export default function WelcomeHall() {
   return (
-    <main id="main" className="house-page">
+    <main id="main" className="page ed-page">
       <Suspense>
-        <Room slug="welcome" />
+        <RoomEditorial slug="welcome" />
       </Suspense>
-      <RoomIndex slug="welcome" />
       <Footer />
     </main>
   );

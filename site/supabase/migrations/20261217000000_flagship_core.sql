@@ -274,6 +274,10 @@ create policy "public reads published entries" on entries for select using (stat
 -- Shoppers read prices through this view, which exposes only safe columns.
 create view public_prices as select sku, product_slug, label, price_cents from product_variants;
 grant select on public_prices to anon, authenticated;
+-- Internal views run with the caller's rights and are closed to the public API.
+alter view inventory_levels set (security_invoker = true);
+alter view revenue_actuals set (security_invoker = true);
+revoke all on inventory_levels, revenue_actuals from anon, authenticated;
 -- Everything else (orders, guest list, RSVPs, inquiries, invitations, events.private_address, inventory)
 -- has NO public policy: only the server's service role can read or write it.
 

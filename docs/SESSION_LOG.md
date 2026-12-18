@@ -78,3 +78,11 @@ everything in the earlier open-questions list (Founding Member records, Supabase
   building above the hero card. Labeled "Concept rendering" (not the real building).
 - Hero line changed to "The Art of Living Well". Hotspots moved onto the new windows and door.
 - The layered illustrated Arrival art stays in `public/rooms` in case it is wanted again.
+
+## 2026-12-17 — Photorealistic rooms
+- Replaced the illustrated rooms with Kenneth's six Midjourney renders (storefront, Welcome Hall, Kitchen, Social Club, Retreat, Building UNK'S). Each image is served as webp at two widths (phone/laptop and large screen).
+- Every hotspot was re-placed on its object in the photo. Welcome Hall doorway signs (Eat. · Heal. · Play. · The Market) are drawn in code on top of the image.
+- Slow push-in drift on photos, turned off for reduced motion. All photos are labeled "Concept rendering".
+- The Market hero and the Guest List page use the new photos.
+- Old illustrated layers moved to site/design/illustrated-rooms/ (kept, not served).
+- Checks: build OK; axe WCAG 2.2 AA shows 0 violations on 8 pages; prototype test passes (4.0 MB single file).

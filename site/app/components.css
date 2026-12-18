@@ -606,6 +606,7 @@ body:has(.proto-banner) .provisional-tag { top: calc(var(--header-h) + 46px); }
    keeping --fy (a height percentage) in view. */
 .stage.stage-photo {
   aspect-ratio: var(--ar);
+  overflow: hidden;
   width: max(100%, (100svh) * var(--ar));
   top: var(--fy);
   translate: -50% calc(var(--fy) * -1);
@@ -621,4 +622,24 @@ body:has(.room-arrival) .site-header.over-scene { background: linear-gradient(rg
 @media (max-width: 860px) {
   .room-arrival .stage.stage-photo { height: calc(100% - var(--bottomnav-h) - 236px); }
   .room-arrival .arrival-bar { background: var(--hunter-950); backdrop-filter: none; }
+}
+
+/* Photographic rooms: a slow push-in, a little parallax, words set over the photo */
+.stage { container-type: inline-size; }
+.photo-img { scale: 1.03; animation: photo-drift 36s ease-in-out infinite alternate; }
+@keyframes photo-drift { from { scale: 1.03; } to { scale: 1.09; } }
+.viewport.leaving .photo-img { animation: none; }
+.room-sign {
+  position: absolute; z-index: 3; translate: -50% -50%; white-space: nowrap; pointer-events: none;
+  font: 400 italic 2.1cqw/1 var(--font-display); letter-spacing: 0.01em; color: #6b5230;
+  text-shadow: 0 1px 0 rgba(255, 250, 238, 0.7), 0 0 12px rgba(255, 244, 222, 0.6);
+}
+@media (prefers-reduced-motion: reduce) { .photo-img { animation: none; scale: 1.03; } }
+/* Photo rooms: readable menu over bright windows; on phones the photo sits above the room card */
+body:has(.stage-photo) .site-header.over-scene { background: linear-gradient(rgba(10, 20, 15, 0.72), rgba(10, 20, 15, 0)); }
+.market-hero-caption { background: linear-gradient(rgba(14, 31, 23, 0), rgba(14, 31, 23, 0.92) 65%); padding-top: 96px; }
+@media (max-width: 860px) {
+  .room:not(.room-arrival) .stage.stage-photo { height: calc(100% - var(--bottomnav-h) - 184px); }
+  .room:not(.room-arrival) .room-caption { background: var(--hunter-950); backdrop-filter: none; }
+  .room:not(.room-arrival) .room-tools .btn { background: var(--hunter-950); }
 }

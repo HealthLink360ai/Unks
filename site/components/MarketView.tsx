@@ -19,8 +19,8 @@ export function MarketView({ collection }: { collection?: string }) {
         </div>
         <Link href="/house/eat" className="market-hero-card">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={asset("/rooms/eat-composite.webp")} alt="" width={1600} height={900} />
-          <span className="tag-prov">Provisional illustration</span>
+          <img src={asset("/rooms/eat-photo-1600.webp")} alt="" width={1600} height={900} />
+          <span className="tag-prov">Concept rendering</span>
           <span className="market-hero-caption">
             <span className="kicker on-dark">A first look · {col.season}</span>
             <span className="market-hero-title">{col.name}</span>

@@ -103,20 +103,46 @@ export function Room({ slug, intro }: { slug: Scene["slug"]; intro?: React.React
               : undefined
           }
         >
-          {scene.layers?.map((l, i) => (
+          {scene.photo ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              key={l.src}
-              src={asset(l.src)}
+              src={asset(`${scene.photo.base}-${scene.photo.widths[0]}.webp`)}
+              srcSet={
+                typeof window !== "undefined" && window.__UNKS_ASSETS
+                  ? undefined
+                  : scene.photo.widths.map((w) => `${scene.photo!.base}-${w}.webp ${w}w`).join(", ")
+              }
+              sizes={`max(100vw, ${(scene.photo.width / scene.photo.height).toFixed(3)} * 100svh)`}
               alt=""
-              className="layer-img"
-              style={{ ["--drift" as string]: l.drift } as React.CSSProperties}
-              width={scene.photo?.width ?? 1600}
-              height={scene.photo?.height ?? 900}
+              className="layer-img photo-img"
+              style={{ ["--drift" as string]: 8 } as React.CSSProperties}
+              width={scene.photo.width}
+              height={scene.photo.height}
               decoding="async"
-              fetchPriority={i === 0 ? "high" : "auto"}
+              fetchPriority="high"
               draggable={false}
             />
+          ) : (
+            scene.layers?.map((l, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={l.src}
+                src={asset(l.src)}
+                alt=""
+                className="layer-img"
+                style={{ ["--drift" as string]: l.drift } as React.CSSProperties}
+                width={1600}
+                height={900}
+                decoding="async"
+                fetchPriority={i === 0 ? "high" : "auto"}
+                draggable={false}
+              />
+            ))
+          )}
+          {scene.signs?.map((sg) => (
+            <span key={sg.text} className="room-sign" style={{ left: `${sg.x}%`, top: `${sg.y}%` }} aria-hidden="true">
+              {sg.text}
+            </span>
           ))}
           <ul className={`hotspots ${showAll ? "show-all" : ""}`} aria-label={`Things to explore in ${scene.name}`}>
             {scene.hotspots.map((h) => (

@@ -21,7 +21,7 @@ const add = (rel) => {
 for (const dir of ["rooms", "products", "brand"]) {
   for (const f of readdirSync(path.join(root, "public", dir))) {
     if (!MIME[path.extname(f)]) continue;
-    if (dir === "rooms" && f.endsWith("-composite.webp") && !["eat-composite.webp", "welcome-composite.webp"].includes(f)) continue;
+    if (dir === "rooms" && !/-(1400|1600)\.webp$/.test(f)) continue; // phone/laptop sizes only
     if (dir === "brand" && f === "unks-logo-gold.webp") continue; // the PNG serves the 3D labels; webp is used on pages
     add(`${dir}/${f}`);
   }

@@ -7,8 +7,8 @@ export function GuestListSplit({ interest }: { interest?: string }) {
     <section className="gl-split">
       <div className="gl-art">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={asset("/rooms/welcome-composite.webp")} alt="" width={1600} height={900} />
-        <span className="tag-prov">Provisional illustration</span>
+        <img src={asset("/rooms/welcome-photo-1600.webp")} alt="" width={1600} height={900} />
+        <span className="tag-prov">Concept rendering</span>
         <p className="gl-quote">&ldquo;The food is the invitation. The community is the product. The healing is the outcome.&rdquo;</p>
       </div>
       <div className="gl-body">

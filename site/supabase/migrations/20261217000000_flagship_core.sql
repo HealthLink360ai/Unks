@@ -115,7 +115,7 @@ create table revenue_targets (
   stream revenue_stream, -- null = the all-streams monthly total
   target_cents int not null
 );
-create unique index revenue_targets_month_stream on revenue_targets (month, coalesce(stream::text, 'all'));
+create unique index revenue_targets_month_stream on revenue_targets (month, stream) nulls not distinct;
 
 -- ---------- People ----------
 create table guest_list (

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { getProduct, type Product } from "@/lib/catalog";
 import type { Part, Viewer } from "@/lib/product3d";
 import { track } from "@/lib/analytics";
+import { asset } from "@/lib/assets";
 import { ProductArt } from "./ProductBits";
 import { Icon, Sheet } from "./Sheet";
 
@@ -23,7 +24,7 @@ export function Product3D({ product, compact = false }: { product: Product; comp
   useEffect(() => {
     let cancelled = false;
     import("@/lib/product3d")
-      .then(({ mountViewer }) => mountViewer(host.current!, partsFor(product), { label: `${product.name}, 3D view. Drag or use the arrow keys to turn it.` }))
+      .then(({ mountViewer }) => mountViewer(host.current!, partsFor(product), { logoSrc: asset("/brand/unks-logo-gold.png"), label: `${product.name}, 3D view. Drag or use the arrow keys to turn it.` }))
       .then((v) => {
         if (cancelled) return v.dispose();
         viewer.current = v;

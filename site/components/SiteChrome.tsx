@@ -7,6 +7,7 @@ import { Logo } from "./Logo";
 import { Icon, Sheet } from "./Sheet";
 import { useBag } from "./BagProvider";
 import { formatPrice, getProduct, isPurchasable, DEMO_COMMERCE } from "@/lib/catalog";
+import { ProductArt } from "./ProductBits";
 import { SCENES } from "@/lib/scenes";
 import { markMode, track } from "@/lib/analytics";
 
@@ -44,7 +45,7 @@ export function SiteChrome() {
             <Icon name="menu" />
           </button>
           <Link href="/house" className="hdr-logo" aria-label="UNK'S, go to the Welcome Hall">
-            <Logo tone={isHouse ? "ivory" : "green"} height={28} />
+            <Logo tone={isHouse ? "ivory" : "green"} height={44} />
           </Link>
           <nav aria-label="Pillars" className="hdr-pillars hide-mobile">
             {PILLARS.map((p) => (
@@ -55,9 +56,6 @@ export function SiteChrome() {
           </nav>
         </div>
         <div className="hdr-right">
-          <Link href="/market" className="hdr-shop hide-mobile" aria-current={pathname.startsWith("/market") ? "page" : undefined}>
-            Shop
-          </Link>
           <button
             className="hdr-text hide-mobile"
             onClick={() => {
@@ -67,6 +65,9 @@ export function SiteChrome() {
           >
             Explore
           </button>
+          <Link href="/market" className="hdr-shop hide-mobile" aria-current={pathname.startsWith("/market") ? "page" : undefined}>
+            Shop
+          </Link>
           <Link href="/search" className="icon-btn" aria-label="Search">
             <Icon name="search" />
           </Link>
@@ -83,7 +84,7 @@ export function SiteChrome() {
         </div>
       </header>
 
-      <nav className="bottom-nav hide-desktop" aria-label="Main">
+      <nav className={`bottom-nav hide-desktop ${isHouse ? "dark" : ""}`} aria-label="Main">
         <button
           onClick={() => {
             setMapOpen(true);
@@ -167,13 +168,13 @@ function MenuContents() {
 }
 
 // Provisional floor plan. Replace with the real building's plan when drawings arrive.
-const PLAN: { slug: string; label: string; href: string; x: number; y: number; w: number; h: number }[] = [
-  { slug: "heal", label: "Heal.", href: "/house/heal", x: 20, y: 20, w: 270, h: 140 },
-  { slug: "building", label: "Building UNK'S", href: "/house/building", x: 310, y: 20, w: 270, h: 140 },
-  { slug: "eat", label: "Eat.", href: "/house/eat", x: 20, y: 180, w: 170, h: 130 },
+const PLAN: { slug: string; label: string; sub?: string; href: string; x: number; y: number; w: number; h: number }[] = [
+  { slug: "heal", label: "Heal.", sub: "The Retreat", href: "/house/heal", x: 20, y: 20, w: 270, h: 140 },
+  { slug: "building", label: "Building UNK'S", sub: "Restoration studio", href: "/house/building", x: 310, y: 20, w: 270, h: 140 },
+  { slug: "eat", label: "Eat.", sub: "Kitchen", href: "/house/eat", x: 20, y: 180, w: 170, h: 130 },
   { slug: "market", label: "The Market", href: "/market", x: 20, y: 330, w: 170, h: 80 },
   { slug: "welcome", label: "Welcome Hall", href: "/house", x: 210, y: 180, w: 180, h: 230 },
-  { slug: "play", label: "Play.", href: "/house/play", x: 410, y: 180, w: 170, h: 230 },
+  { slug: "play", label: "Play.", sub: "Social club", href: "/house/play", x: 410, y: 180, w: 170, h: 230 },
 ];
 
 function HouseMap({ current }: { current: string }) {
@@ -182,10 +183,12 @@ function HouseMap({ current }: { current: string }) {
     current === "/" ? "arrival" : current.startsWith("/market") ? "market" : SCENES.find((s) => s.path === current)?.slug ?? "";
   return (
     <div className="map">
-      <p className="kicker">Explore the house</p>
-      <h2>Where would you like to go?</h2>
+      <div className="map-head">
+        <p className="kicker">Explore the house</p>
+        <h2>Where would you like to go?</h2>
+      </div>
       <svg viewBox="0 0 600 470" className="map-svg" role="group" aria-label="Floor plan, provisional layout">
-        <rect x="10" y="10" width="580" height="410" fill="none" stroke="var(--walnut-700)" strokeWidth="3" />
+        <rect x="10" y="10" width="580" height="410" fill="var(--ivory-50)" stroke="var(--walnut-900)" strokeWidth="8" />
         {PLAN.map((r) => {
           const here = r.slug === currentSlug;
           return (
@@ -200,13 +203,22 @@ function HouseMap({ current }: { current: string }) {
               className={`map-room ${here ? "here" : ""}`}
             >
               <rect x={r.x} y={r.y} width={r.w} height={r.h} />
-              <text x={r.x + r.w / 2} y={r.y + r.h / 2 + 6} textAnchor="middle">
+              <text x={r.x + r.w / 2} y={r.y + r.h / 2 + (here ? -14 : r.sub ? -2 : 6)} textAnchor="middle">
                 {r.label}
               </text>
-              {here && (
-                <text x={r.x + r.w / 2} y={r.y + r.h / 2 + 28} textAnchor="middle" className="map-here">
-                  You are here
+              {r.sub && !here && (
+                <text x={r.x + r.w / 2} y={r.y + r.h / 2 + 20} textAnchor="middle" className="map-sub">
+                  {r.sub}
                 </text>
+              )}
+              {here && (
+                <>
+                  <circle cx={r.x + r.w / 2} cy={r.y + r.h / 2 + 14} r="11" className="map-medal" />
+                  <circle cx={r.x + r.w / 2} cy={r.y + r.h / 2 + 14} r="5" className="map-medal-dot" />
+                  <text x={r.x + r.w / 2} y={r.y + r.h / 2 + 46} textAnchor="middle" className="map-here">
+                    You are here
+                  </text>
+                </>
               )}
             </a>
           );
@@ -264,13 +276,14 @@ function BagContents({ onNavigate }: { onNavigate: () => void }) {
           const p = getProduct(l.slug)!;
           return (
             <li key={l.slug}>
-              <div>
+              <ProductArt product={p} size="sm" />
+              <div className="bag-line-body">
                 <Link href={`/products/${p.slug}`} onClick={onNavigate} className="bag-name">
                   {p.name}
                 </Link>
-                <div className="muted">{formatPrice(p.priceCents)}</div>
+                <div className="bag-price">{formatPrice(p.priceCents)}</div>
                 {!isPurchasable(p) && <div className="notice error">No longer available</div>}
-              </div>
+                <div className="bag-line-actions">
               <div className="qty">
                 <button onClick={() => bag.setQty(l.slug, l.qty - 1)} aria-label={`One fewer ${p.name}`}>
                   <Icon name="minus" size={16} />
@@ -280,18 +293,25 @@ function BagContents({ onNavigate }: { onNavigate: () => void }) {
                   <Icon name="plus" size={16} />
                 </button>
               </div>
+                  <button className="link-btn text-link" onClick={() => bag.remove(l.slug)}>
+                    Remove<span className="sr-only"> {p.name}</span>
+                  </button>
+                </div>
+              </div>
             </li>
           );
         })}
       </ul>
-      <div className="bag-total">
-        <span>Subtotal</span>
-        <span>{formatPrice(bag.subtotalCents)}</span>
+      <div className="bag-foot">
+        <div className="bag-total">
+          <span className="kicker">Subtotal</span>
+          <span>{formatPrice(bag.subtotalCents)}</span>
+        </div>
+        <p className="muted small">Shipping and tax are calculated at checkout.</p>
+        <Link href="/bag" className="btn full" onClick={onNavigate}>
+          Review and check out
+        </Link>
       </div>
-      <p className="muted small">Shipping and tax are calculated at checkout.</p>
-      <Link href="/bag" className="btn full" onClick={onNavigate}>
-        Review and check out
-      </Link>
     </div>
   );
 }

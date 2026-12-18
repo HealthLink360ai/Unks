@@ -26,11 +26,17 @@ export function ArrivalRoom() {
       slug="arrival"
       intro={
         <>
-          <p className="kicker on-dark">UNK&apos;S by The Rich Unkle</p>
-          <h1 className="arrival-title">Come on in.</h1>
-          <p className="tagline">Eat. Play. Heal.</p>
+          <div className="arrival-words">
+            <h1 className="arrival-title">Come on in.</h1>
+            <div>
+              <p className="kicker on-dark">UNK&apos;S by The Rich Unkle</p>
+              <p className="arrival-pillars">Eat. Play. Heal.</p>
+            </div>
+          </div>
           <div className="arrival-actions">
-            <Link href="/house" className="btn on-dark">Enter the house</Link>
+            <Link href="/house" className="btn gold">
+              Enter the house <span aria-hidden="true">→</span>
+            </Link>
             <Link href="/market" className="btn ghost-dark">Shop the Market</Link>
           </div>
         </>

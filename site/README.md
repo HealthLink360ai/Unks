@@ -7,7 +7,7 @@ Next.js 15 + React 19, Supabase, Stripe. Built from the master brief and the bui
 
 | Area | Status |
 | --- | --- |
-| The house: Arrival, Welcome Hall, Eat, Play, Heal, Building UNK'S | Working. Provisional illustrations, clickable objects, parallax, room transitions, deep links (`?item=`), map, text list of every room's contents |
+| The house: Arrival, Welcome Hall, Eat, Play, Heal, Building UNK'S | Working. Redesigned layered room art (back, mid, front) with parallax, clickable objects, "Show what's here", room transitions, deep links (`?item=`), map, text list of every room's contents |
 | Navigation | Desktop header (Eat. Play. Heal., Shop, Explore, search, account, bag), mobile bottom nav, full menu, building map |
 | The Market | Market, collection page, 5 product pages (3 products, 2 bundles), structured data |
 | 3D product views | Real-time Three.js models of the coffee tin, tea tin and apron (bundles show all pieces). On every product page, in room drawers, and via "View in 3D" on Market tiles. Drag or arrow keys to turn; Three.js loads only when a 3D view opens |
@@ -30,7 +30,9 @@ public ticketing, email sending, inventory reservation at checkout, Square impor
 - Product specs are never invented: unknown values show "To be confirmed".
 - RSVP never signs anyone up for marketing; consent is its own box.
 - No health data is collected. HealthLink360 is an outbound link.
-- The logo files in `public/brand` are **temporary stand-ins**. Replace them with the real brush-script files (same names).
+- The redesign handoff lives in `design/` (tokens, room hotspot positions, reference stylesheet). Room art is in `public/rooms`,
+  product renders in `public/products`, the brush-script logo in `public/brand`. To change a room, replace its three layers
+  and update its hotspot positions in `lib/scenes.ts`.
 
 ## The single-file HTML prototype
 

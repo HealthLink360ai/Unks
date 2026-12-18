@@ -1,8 +1,9 @@
 # Brand files
 
-Replace these two files with the real UNK'S brush-script logo (keep the same file names):
+The UNK'S brush-script logo, from the redesign handoff (design/):
 
-- `unks-logo-ivory.svg`: for dark backgrounds (rooms, green header)
-- `unks-logo-green.svg`: for ivory backgrounds (Market, Journal)
+- `unks-logo-cream.webp`: on dark grounds (rooms, green header, footer)
+- `unks-logo-green.webp`: on ivory grounds (Market, Journal)
+- `unks-logo-gold.webp` / `.png`: occasions (invitation, 3D tin labels)
 
-The current files are temporary stand-ins only. Do not ship them.
+Replace with master files (SVG) when available, keeping the same names.

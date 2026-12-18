@@ -23,7 +23,8 @@ import { MarketView } from "@/components/MarketView";
 import { ProductDetail } from "@/components/ProductDetail";
 import { BagPage } from "@/components/BagPage";
 import { SearchView } from "@/components/SearchView";
-import { GuestListForm, RsvpForm } from "@/components/Forms";
+import { InviteCard } from "@/components/InviteCard";
+import { GuestListSplit } from "@/components/GuestListSplit";
 import Preview from "@/app/preview/page";
 import Catering from "@/app/catering/page";
 import Events from "@/app/events/page";
@@ -53,35 +54,13 @@ function Page({ children }: { children: React.ReactNode }) {
 }
 
 function Invite() {
-  const e = getEvent("midnight-at-unkles")!;
-  return (
-    <main id="main" className="page invite-page">
-      <div className="invite-card">
-        <p className="kicker">{e.kicker}</p>
-        <h1>{e.name}</h1>
-        <p className="invite-date">{e.dateLabel}</p>
-        <p className="lead">You are warmly invited to an intimate evening at Unkle&apos;s: the first taste of the Morning Ritual, good company and the turn of the year.</p>
-        <p className="muted small">Prototype invitation. The address is shared once you accept.</p>
-        <hr className="rule" />
-        <RsvpForm token="preview-guest" eventSlug={e.slug} plusOneAllowed guestName={null} />
-      </div>
-    </main>
-  );
+  return <InviteCard event={getEvent("midnight-at-unkles")!} token="preview-guest" valid plusOneAllowed guestName={null} note="Prototype invitation. " />;
 }
 
 function GuestList() {
   return (
     <Page>
-      <section className="wrap section guest-list">
-        <div>
-          <p className="kicker">The Guest List</p>
-          <h1>Your name is on the list.</h1>
-          <p className="lead">Not a newsletter. An open door: the first word on everything happening at Unkle&apos;s.</p>
-        </div>
-        <div className="form-card">
-          <GuestListForm source="guest-list-page" />
-        </div>
-      </section>
+      <GuestListSplit />
     </Page>
   );
 }

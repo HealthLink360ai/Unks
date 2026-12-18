@@ -48,7 +48,7 @@ export function ProductDetail({ product: p }: { product: Product }) {
               ))}
               <div>
                 <dt>Shipping</dt>
-                <dd className="muted">Ships within the United States. Rates shown at checkout.</dd>
+                <dd>Ships within the United States. Rates shown at checkout.</dd>
               </div>
             </dl>
           </div>

@@ -11,55 +11,25 @@ import {
   type Product,
 } from "@/lib/catalog";
 import { track } from "@/lib/analytics";
+import { asset } from "@/lib/assets";
 import { useBag } from "./BagProvider";
 import { GuestListForm } from "./Forms";
 import { ProductMedia } from "./Product3D";
 
-const COL = { green: "#1B3A2D", burgundy: "#6B1F2A", gold: "#A8874A", goldLight: "#CDB27A", ivory: "#F5F0E8", walnut: "#5A3E2B" };
+const PHOTO: Record<string, string> = {
+  "signature-coffee": "/products/prod-coffee.webp",
+  "signature-hibiscus-tea": "/products/prod-tea.webp",
+  "signature-apron": "/products/prod-apron.webp",
+  "morning-ritual-duo": "/products/prod-duo.webp",
+  "complete-morning-ritual": "/products/prod-complete.webp",
+};
 
-function TinShape({ x, body }: { x: number; body: string }) {
-  return (
-    <g>
-      <rect x={x} y="70" width="120" height="170" rx="4" fill={body} />
-      <rect x={x - 4} y="56" width="128" height="22" rx="3" fill={COL.gold} />
-      <rect x={x + 14} y="100" width="92" height="110" fill="none" stroke={COL.goldLight} strokeWidth="1.2" />
-      <text x={x + 60} y="160" textAnchor="middle" fontFamily="Georgia, serif" fontStyle="italic" fontSize="30" fill={COL.goldLight}>
-        Unk&apos;s
-      </text>
-    </g>
-  );
-}
-
-function ApronShape({ x }: { x: number }) {
-  return (
-    <g>
-      <path d={`M${x + 30} 40 q30 -30 60 0`} fill="none" stroke={COL.green} strokeWidth="6" />
-      <path d={`M${x + 20} 40 h80 l18 70 l-10 150 h-96 l-10 -150 z`} fill={COL.green} />
-      <rect x={x + 38} y="140" width="44" height="40" fill="none" stroke={COL.goldLight} strokeWidth="1.2" />
-      <text x={x + 60} y="110" textAnchor="middle" fontFamily="Georgia, serif" fontStyle="italic" fontSize="20" fill={COL.goldLight}>
-        Unk&apos;s
-      </text>
-    </g>
-  );
-}
-
-/** Provisional packaging illustration, following the brief's packaging direction. */
+/** Product image (packaging render from the redesign). */
 export function ProductArt({ product, size = "md" }: { product: Product; size?: "sm" | "md" | "lg" }) {
-  const parts =
-    product.family === "bundle" ? (product.components ?? []).map((c) => getProduct(c.slug)!.family) : [product.family];
-  const width = parts.length * 150 + 30;
   return (
-    <div className={`product-art art-${size} fam-${product.family}`}>
-      <svg viewBox={`0 0 ${width} 280`} role="img" aria-label={`${product.name}, illustration`}>
-        <ellipse cx={width / 2} cy="248" rx={width / 2 - 20} ry="10" fill="#000" opacity="0.08" />
-        {parts.map((f, i) =>
-          f === "apron" ? (
-            <ApronShape key={i} x={30 + i * 150} />
-          ) : (
-            <TinShape key={i} x={30 + i * 150} body={f === "tea" ? COL.burgundy : COL.green} />
-          ),
-        )}
-      </svg>
+    <div className={`product-art art-${size}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={asset(PHOTO[product.slug] ?? PHOTO["signature-coffee"])} alt={`${product.name}, packaging render`} width={1000} height={1250} loading="lazy" decoding="async" />
     </div>
   );
 }

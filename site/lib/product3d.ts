@@ -27,6 +27,31 @@ export type Viewer = {
 const FONT = '"Cormorant Garamond", "Cormorant", Georgia, serif';
 const SANS = '"DM Sans", system-ui, sans-serif';
 
+let logoImg: HTMLImageElement | null = null;
+async function loadLogo(src: string) {
+  try {
+    const img = new Image();
+    img.decoding = "async";
+    img.src = src;
+    await img.decode();
+    logoImg = img;
+  } catch {
+    logoImg = null;
+  }
+}
+
+/** Draws the brush-script logo centred at (cx, cy) with the given width; falls back to type. */
+function drawLogo(c: CanvasRenderingContext2D, cx: number, cy: number, w: number, fallbackSize: number) {
+  if (logoImg) {
+    const h = (w * logoImg.naturalHeight) / logoImg.naturalWidth;
+    c.drawImage(logoImg, cx - w / 2, cy - h / 2, w, h);
+  } else {
+    c.font = `italic 500 ${fallbackSize}px ${FONT}`;
+    c.textAlign = "center";
+    c.fillText("Unk\u2019s", cx, cy + fallbackSize / 3);
+  }
+}
+
 async function fontsReady() {
   try {
     await Promise.race([
@@ -75,8 +100,7 @@ function tinLabel(body: string, line: string) {
     c.fillStyle = COL.goldText;
     c.textAlign = "center";
     c.textBaseline = "alphabetic";
-    c.font = `italic 500 200px ${FONT}`;
-    c.fillText("Unk\u2019s", 384, 520);
+    drawLogo(c, 384, 420, 380, 200);
     c.font = `500 30px ${SANS}`;
     spaced(c, line, 384, 640, 9);
     c.fillRect(334, 690, 100, 2);
@@ -171,8 +195,7 @@ function buildApron() {
     c.globalAlpha = 1;
     c.fillStyle = COL.goldText;
     c.textAlign = "center";
-    c.font = `italic 500 120px ${FONT}`;
-    c.fillText("Unk\u2019s", TW / 2, ty(0.62));
+    drawLogo(c, TW / 2, ty(0.6), 300, 120);
     c.setLineDash([14, 10]);
     c.strokeStyle = COL.goldText;
     c.lineWidth = 4;
@@ -233,9 +256,9 @@ function buildApron() {
 export async function mountViewer(
   container: HTMLElement,
   parts: Part[],
-  opts: { autoRotate?: boolean; label?: string } = {},
+  opts: { autoRotate?: boolean; label?: string; logoSrc?: string } = {},
 ): Promise<Viewer> {
-  await fontsReady();
+  await Promise.all([fontsReady(), opts.logoSrc && !logoImg ? loadLogo(opts.logoSrc) : null]);
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;

@@ -53,7 +53,7 @@ export function Sheet({
         if (e.target === ref.current) onClose();
       }}
     >
-      <div className="sheet-inner">
+      <div className="sheet-inner" tabIndex={-1} autoFocus>
         <button className="sheet-close" onClick={onClose} aria-label={`Close ${label}`}>
           <Icon name="close" />
         </button>

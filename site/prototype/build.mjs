@@ -1,7 +1,7 @@
 // Builds prototype/dist/unks-flagship-prototype.html: one self-contained file (scripts, styles,
 // fonts and logos inlined). Run: node prototype/build.mjs
 import * as esbuild from "esbuild";
-import { readFileSync, writeFileSync, mkdirSync, rmSync } from "fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync } from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 
@@ -11,7 +11,22 @@ const out = path.join(here, "dist");
 rmSync(path.join(out, "tmp"), { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
-const svgData = (f) => "data:image/svg+xml;base64," + readFileSync(path.join(root, "public/brand", f)).toString("base64");
+// Every image the site uses is embedded so the file works anywhere, offline included.
+const MIME = { ".webp": "image/webp", ".png": "image/png", ".svg": "image/svg+xml", ".jpg": "image/jpeg" };
+const embed = {};
+const add = (rel) => {
+  const buf = readFileSync(path.join(root, "public", rel));
+  embed["/" + rel] = `data:${MIME[path.extname(rel)]};base64,${buf.toString("base64")}`;
+};
+for (const dir of ["rooms", "products", "brand"]) {
+  for (const f of readdirSync(path.join(root, "public", dir))) {
+    if (!MIME[path.extname(f)]) continue;
+    if (dir === "rooms" && f.endsWith("-composite.webp") && !["eat-composite.webp", "welcome-composite.webp"].includes(f)) continue;
+    if (dir === "brand" && f === "unks-logo-gold.webp") continue; // the PNG serves the 3D labels; webp is used on pages
+    add(`${dir}/${f}`);
+  }
+}
+add("brand/unks-logo-gold.webp");
 
 await esbuild.build({
   entryPoints: [path.join(here, "main.tsx")],
@@ -35,8 +50,6 @@ await esbuild.build({
     "process.env.NEXT_PUBLIC_DEMO_COMMERCE": '"true"',
     "process.env.NEXT_PUBLIC_POSTHOG_KEY": '""',
     "process.env.NEXT_PUBLIC_POSTHOG_HOST": '""',
-    "process.env.NEXT_PUBLIC_LOGO_IVORY": JSON.stringify(svgData("unks-logo-ivory.svg")),
-    "process.env.NEXT_PUBLIC_LOGO_GREEN": JSON.stringify(svgData("unks-logo-green.svg")),
   },
   logLevel: "warning",
 });
@@ -49,13 +62,14 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UNK'S virtual flagship prototype</title>
-<meta name="claude:search" content="An interactive prototype of a lifestyle brand's virtual flagship store: walk through illustrated rooms of a historic storefront, click objects to open product drawers, turn the products in 3D, and shop a small curated market. It resembles an immersive e-commerce site with a building map, shopping bag and private event RSVP.">
+<meta name="claude:search" content="An interactive prototype of a lifestyle brand's virtual flagship store: walk through richly illustrated rooms of a historic brick storefront at dusk, click objects to open product drawers, turn coffee and tea tins in 3D, and shop a small curated market. It resembles an immersive e-commerce site with a floor-plan map, shopping bag, guest list and an engraved-style private event invitation.">
 <meta name="theme-color" content="#1B3A2D">
 <style>${css}</style>
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
 <div id="root"></div>
+<script>window.__UNKS_ASSETS=${JSON.stringify(embed)};</script>
 <script>${js}</script>
 </body>
 </html>

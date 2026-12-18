@@ -8,7 +8,7 @@ import { getStory } from "@/lib/stories";
 import { getEvent } from "@/lib/events";
 import { getProduct } from "@/lib/catalog";
 import { markMode, track } from "@/lib/analytics";
-import { SceneArt } from "./SceneArt";
+import { asset } from "@/lib/assets";
 import { Sheet } from "./Sheet";
 import { ProductQuick } from "./ProductBits";
 import { GuestListForm } from "./Forms";
@@ -21,6 +21,7 @@ export function Room({ slug, intro }: { slug: Scene["slug"]; intro?: React.React
   const params = useSearchParams();
   const viewport = useRef<HTMLDivElement>(null);
   const [leaving, setLeaving] = useState<Leaving>(null);
+  const [showAll, setShowAll] = useState(false);
   const itemId = params.get("item");
   const active = scene.hotspots.find((h) => h.id === itemId) ?? null;
 
@@ -90,8 +91,22 @@ export function Room({ slug, intro }: { slug: Scene["slug"]; intro?: React.React
         style={leaving ? ({ ["--ox" as string]: `${leaving.x}%`, ["--oy" as string]: `${leaving.y}%` } as React.CSSProperties) : undefined}
       >
         <div className="stage">
-          <SceneArt slug={slug} />
-          <ul className="hotspots" aria-label={`Things to explore in ${scene.name}`}>
+          {scene.layers?.map((l, i) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={l.src}
+              src={asset(l.src)}
+              alt=""
+              className="layer-img"
+              style={{ ["--drift" as string]: l.drift } as React.CSSProperties}
+              width={1600}
+              height={900}
+              decoding="async"
+              fetchPriority={i === 0 ? "high" : "auto"}
+              draggable={false}
+            />
+          ))}
+          <ul className={`hotspots ${showAll ? "show-all" : ""}`} aria-label={`Things to explore in ${scene.name}`}>
             {scene.hotspots.map((h) => (
               <li key={h.id} style={{ left: `${h.x}%`, top: `${h.y}%` }}>
                 <button className={`hotspot kind-${h.kind}`} onClick={() => open(h)} aria-haspopup={h.kind === "room" || h.kind === "link" ? undefined : "dialog"}>
@@ -104,21 +119,32 @@ export function Room({ slug, intro }: { slug: Scene["slug"]; intro?: React.React
         </div>
       </div>
 
-      <div className="room-caption">
-        {scene.pillar && <p className="pillar">{scene.pillar}</p>}
-        {intro ?? (
-          <>
-            <h1>{scene.name}</h1>
-            <p className="tagline">{scene.tagline}</p>
-          </>
-        )}
-        <div className="caption-actions">
-          <a href="#room-index" className="caption-link">
-            What&apos;s in this room
-          </a>
-          <span className="provisional">Provisional illustration</span>
-        </div>
-      </div>
+      <span className="provisional-tag">Provisional illustration</span>
+
+      {intro ? (
+        <div className="room-caption arrival-bar">{intro}</div>
+      ) : (
+        <>
+          <div className="room-caption">
+            <p className="kicker on-dark">
+              {scene.pillar ? `${scene.pillar} · ${scene.name}` : scene.name}
+            </p>
+            <h1>{scene.tagline}</h1>
+          </div>
+          <div className="room-tools">
+            <button type="button" className="btn ghost-dark" aria-pressed={showAll} onClick={() => setShowAll((v) => !v)}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              {showAll ? "Hide labels" : "Show what's here"}
+            </button>
+            <a href="#room-index" className="btn ghost-dark">
+              What&apos;s in this room
+            </a>
+          </div>
+        </>
+      )}
 
       <Sheet open={!!active} onClose={close} label={active?.label ?? "Details"} side="right">
         {active && <HotspotPanel hotspot={active} />}

@@ -1,0 +1,336 @@
+{
+  "arrival": {
+    "name": "The Arrival",
+    "path": "/",
+    "focusX": 50,
+    "layers": {
+      "back": "arrival-back.webp",
+      "mid": "arrival-mid.webp",
+      "front": "arrival-front.webp"
+    },
+    "parallaxPx": {
+      "back": 0,
+      "mid": 10,
+      "front": 24
+    },
+    "hotspots": [
+      {
+        "id": "front-door",
+        "x": 50.0,
+        "y": 78.3,
+        "label": "Come on in",
+        "kind": "room",
+        "target": "welcome"
+      },
+      {
+        "id": "shop-window",
+        "x": 32.8,
+        "y": 76.3,
+        "label": "The Morning Ritual, in the window",
+        "kind": "link",
+        "target": "/market"
+      },
+      {
+        "id": "restoration-window",
+        "x": 68.1,
+        "y": 76.3,
+        "label": "Building UNK'S",
+        "kind": "room",
+        "target": "building"
+      }
+    ]
+  },
+  "welcome": {
+    "name": "The Welcome Hall",
+    "path": "/house",
+    "focusX": 50,
+    "layers": {
+      "back": "welcome-back.webp",
+      "mid": "welcome-mid.webp",
+      "front": "welcome-front.webp"
+    },
+    "parallaxPx": {
+      "back": 0,
+      "mid": 10,
+      "front": 24
+    },
+    "hotspots": [
+      {
+        "id": "welcome-letter",
+        "x": 53.4,
+        "y": 61.6,
+        "label": "A letter from Unkle",
+        "kind": "story",
+        "target": "welcome-letter"
+      },
+      {
+        "id": "door-eat",
+        "x": 23.7,
+        "y": 50.5,
+        "label": "Eat. The Kitchen",
+        "kind": "room",
+        "target": "eat"
+      },
+      {
+        "id": "door-heal",
+        "x": 40.5,
+        "y": 50.5,
+        "label": "Heal. The Retreat",
+        "kind": "room",
+        "target": "heal"
+      },
+      {
+        "id": "door-play",
+        "x": 59.5,
+        "y": 50.5,
+        "label": "Play. The Social Club",
+        "kind": "room",
+        "target": "play"
+      },
+      {
+        "id": "door-market",
+        "x": 76.3,
+        "y": 50.5,
+        "label": "The Market",
+        "kind": "link",
+        "target": "/market"
+      },
+      {
+        "id": "plans",
+        "x": 50.0,
+        "y": 37.5,
+        "label": "Building UNK'S",
+        "kind": "room",
+        "target": "building"
+      }
+    ]
+  },
+  "eat": {
+    "name": "The Kitchen & Dining Room",
+    "path": "/house/eat",
+    "focusX": 28,
+    "layers": {
+      "back": "eat-back.webp",
+      "mid": "eat-mid.webp",
+      "front": "eat-front.webp"
+    },
+    "parallaxPx": {
+      "back": 0,
+      "mid": 10,
+      "front": 24
+    },
+    "hotspots": [
+      {
+        "id": "signature-coffee",
+        "x": 23.1,
+        "y": 58.7,
+        "label": "UNK'S Signature Coffee",
+        "kind": "product",
+        "target": "signature-coffee"
+      },
+      {
+        "id": "signature-hibiscus-tea",
+        "x": 28.0,
+        "y": 58.7,
+        "label": "UNK'S Signature Hibiscus Tea",
+        "kind": "product",
+        "target": "signature-hibiscus-tea"
+      },
+      {
+        "id": "signature-apron",
+        "x": 49.6,
+        "y": 49.4,
+        "label": "The Signature Apron",
+        "kind": "product",
+        "target": "signature-apron"
+      },
+      {
+        "id": "recipe-book",
+        "x": 11.9,
+        "y": 58.6,
+        "label": "From Unkle's Kitchen",
+        "kind": "story",
+        "target": "recipes"
+      },
+      {
+        "id": "cookie-tin",
+        "x": 45.2,
+        "y": 55.2,
+        "label": "Sweet Potato Cornbread Cookies",
+        "kind": "story",
+        "target": "cookies"
+      },
+      {
+        "id": "menu-board",
+        "x": 59.9,
+        "y": 34.0,
+        "label": "Prepared meals",
+        "kind": "story",
+        "target": "prepared-meals"
+      },
+      {
+        "id": "dining-table",
+        "x": 77.6,
+        "y": 60.5,
+        "label": "Private dining and catering",
+        "kind": "story",
+        "target": "private-dining"
+      }
+    ]
+  },
+  "play": {
+    "name": "The Social Club",
+    "path": "/house/play",
+    "focusX": 50,
+    "layers": {
+      "back": "play-back.webp",
+      "mid": "play-mid.webp",
+      "front": "play-front.webp"
+    },
+    "parallaxPx": {
+      "back": 0,
+      "mid": 10,
+      "front": 24
+    },
+    "hotspots": [
+      {
+        "id": "record-player",
+        "x": 22.5,
+        "y": 56.1,
+        "label": "At Unkle's: gatherings",
+        "kind": "story",
+        "target": "gatherings"
+      },
+      {
+        "id": "invitation",
+        "x": 31.7,
+        "y": 61.5,
+        "label": "An invitation",
+        "kind": "event",
+        "target": "midnight-at-unkles"
+      },
+      {
+        "id": "chessboard",
+        "x": 53.4,
+        "y": 72.1,
+        "label": "The art of gathering",
+        "kind": "story",
+        "target": "art-of-gathering"
+      },
+      {
+        "id": "jacket",
+        "x": 74.2,
+        "y": 51.1,
+        "label": "The Wardrobe",
+        "kind": "story",
+        "target": "wardrobe-preview"
+      },
+      {
+        "id": "bookshelf",
+        "x": 79.6,
+        "y": 43.2,
+        "label": "The Journal",
+        "kind": "story",
+        "target": "journal"
+      }
+    ]
+  },
+  "heal": {
+    "name": "The Retreat",
+    "path": "/house/heal",
+    "focusX": 55,
+    "layers": {
+      "back": "heal-back.webp",
+      "mid": "heal-mid.webp",
+      "front": "heal-front.webp"
+    },
+    "parallaxPx": {
+      "back": 0,
+      "mid": 10,
+      "front": 24
+    },
+    "hotspots": [
+      {
+        "id": "garden-window",
+        "x": 33.3,
+        "y": 43.8,
+        "label": "The garden",
+        "kind": "story",
+        "target": "garden"
+      },
+      {
+        "id": "tea-service",
+        "x": 63.8,
+        "y": 71.2,
+        "label": "Hibiscus tea service",
+        "kind": "product",
+        "target": "signature-hibiscus-tea"
+      },
+      {
+        "id": "reading-chair",
+        "x": 78.6,
+        "y": 59.9,
+        "label": "The Art of Living Well",
+        "kind": "story",
+        "target": "living-well"
+      },
+      {
+        "id": "healthlink",
+        "x": 65.2,
+        "y": 36.6,
+        "label": "HealthLink360",
+        "kind": "story",
+        "target": "healthlink360"
+      }
+    ]
+  },
+  "building": {
+    "name": "Building UNK'S",
+    "path": "/house/building",
+    "focusX": 45,
+    "layers": {
+      "back": "building-back.webp",
+      "mid": "building-mid.webp",
+      "front": "building-front.webp"
+    },
+    "parallaxPx": {
+      "back": 0,
+      "mid": 10,
+      "front": 24
+    },
+    "hotspots": [
+      {
+        "id": "plans-table",
+        "x": 27.4,
+        "y": 58.1,
+        "label": "The building's history",
+        "kind": "story",
+        "target": "building-history"
+      },
+      {
+        "id": "photo-wall",
+        "x": 63.0,
+        "y": 39.0,
+        "label": "Before and after",
+        "kind": "story",
+        "target": "before-after"
+      },
+      {
+        "id": "materials",
+        "x": 90.2,
+        "y": 65.1,
+        "label": "Materials and craft",
+        "kind": "story",
+        "target": "materials"
+      },
+      {
+        "id": "journal",
+        "x": 55.0,
+        "y": 65.5,
+        "label": "The restoration journal",
+        "kind": "story",
+        "target": "restoration-journal"
+      }
+    ]
+  }
+}

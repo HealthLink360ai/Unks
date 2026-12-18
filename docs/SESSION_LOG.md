@@ -48,3 +48,25 @@ in `HealthLink360ai/Unks`; scope = M0 + M1 prototype.
 
 **Verified:** production build passes; 3D renders on desktop and phone with no console errors; prototype tested end to end
 (enter the house, open the coffee in 3D, add to bag, Market 3D view, bundle page, Guest List signup).
+
+## 2026-12-17 (evening) · Claude Design redesign built in
+
+**Received:** nine desktop screens from Claude Design, then a handoff package (UNKS-flagship-assets.zip): six rooms as
+back/mid/front layers at 1600x900, hotspot positions (rooms.json), design tokens, reference CSS, brush-script logo
+(cream, green, gold) and product renders.
+
+**Built**
+- Rooms now use the layered art with parallax (back 0 px, mid 10 px, front 24 px drift); hotspot positions and phone
+  focus points taken from rooms.json and checked against the art; "Show what's here" reveals every label.
+- New tokens (palette, type scale, shadows, motion) with the old names kept as aliases.
+- Restyled header, bottom nav (ivory on pages, deep green in the house), brass-bead hotspots with labels above,
+  room caption cards, Arrival bar, drawers, Market (hero card, collections row, 3 + 2 tile grid, View in 3D),
+  product page, bag drawer with thumbnails, Guest List split page, engraved invitation with wax seal, floor-plan map.
+- Real logo everywhere, including on the 3D tin and apron labels. Product renders replace the drawings.
+- The single-file prototype embeds every image (about 3 MB) and still works offline.
+
+**Verified:** build passes; desktop and phone screenshots of every redesigned screen; axe WCAG 2.2 AA clean on
+Kitchen, Market, product, Guest List and invitation; prototype tested end to end with no console errors.
+
+**Still open:** mobile screens were designed by us from the desktop direction (Claude Design delivered desktop only);
+everything in the earlier open-questions list (Founding Member records, Supabase and Vercel access, NYE details).

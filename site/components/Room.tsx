@@ -33,6 +33,11 @@ export function Room({ slug, intro }: { slug: Scene["slug"]; intro?: React.React
     track("room_viewed", { room: slug });
     if (slug !== "arrival") track("house_entered", { room: slug });
     const v = viewport.current;
+    if (v) requestAnimationFrame(() => {
+      if (v.scrollWidth <= v.clientWidth) return;
+      const focus = (getScene(slug)?.focusX ?? 50) / 100;
+      v.scrollLeft = Math.max(0, Math.min(v.scrollWidth - v.clientWidth, v.scrollWidth * focus - v.clientWidth / 2));
+    });
     if (v && v.scrollWidth > v.clientWidth) {
       const focus = (getScene(slug)?.focusX ?? 50) / 100;
       v.scrollLeft = Math.max(0, Math.min(v.scrollWidth - v.clientWidth, v.scrollWidth * focus - v.clientWidth / 2));
@@ -90,7 +95,14 @@ export function Room({ slug, intro }: { slug: Scene["slug"]; intro?: React.React
         ref={viewport}
         style={leaving ? ({ ["--ox" as string]: `${leaving.x}%`, ["--oy" as string]: `${leaving.y}%` } as React.CSSProperties) : undefined}
       >
-        <div className="stage">
+        <div
+          className={`stage ${scene.photo ? "stage-photo" : ""}`}
+          style={
+            scene.photo
+              ? ({ ["--ar" as string]: scene.photo.width / scene.photo.height, ["--fy" as string]: `${scene.photo.focusY}%` } as React.CSSProperties)
+              : undefined
+          }
+        >
           {scene.layers?.map((l, i) => (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -99,8 +111,8 @@ export function Room({ slug, intro }: { slug: Scene["slug"]; intro?: React.React
               alt=""
               className="layer-img"
               style={{ ["--drift" as string]: l.drift } as React.CSSProperties}
-              width={1600}
-              height={900}
+              width={scene.photo?.width ?? 1600}
+              height={scene.photo?.height ?? 900}
               decoding="async"
               fetchPriority={i === 0 ? "high" : "auto"}
               draggable={false}
@@ -119,7 +131,7 @@ export function Room({ slug, intro }: { slug: Scene["slug"]; intro?: React.React
         </div>
       </div>
 
-      <span className="provisional-tag">Provisional illustration</span>
+      <span className="provisional-tag">{scene.artLabel ?? "Provisional illustration"}</span>
 
       {intro ? (
         <div className="room-caption arrival-bar">{intro}</div>

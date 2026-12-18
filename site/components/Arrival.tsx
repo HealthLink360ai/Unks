@@ -27,7 +27,7 @@ export function ArrivalRoom() {
       intro={
         <>
           <div className="arrival-words">
-            <h1 className="arrival-title">Come on in.</h1>
+            <h1 className="arrival-title">The Art of Living Well</h1>
             <div>
               <p className="kicker on-dark">UNK&apos;S by The Rich Unkle</p>
               <p className="arrival-pillars">Eat. Play. Heal.</p>

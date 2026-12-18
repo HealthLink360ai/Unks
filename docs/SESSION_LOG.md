@@ -70,3 +70,11 @@ Kitchen, Market, product, Guest List and invitation; prototype tested end to end
 
 **Still open:** mobile screens were designed by us from the desktop direction (Claude Design delivered desktop only);
 everything in the earlier open-questions list (Founding Member records, Supabase and Vercel access, NYE details).
+
+## 2026-12-17 (night) · New storefront
+
+- The Arrival now uses Kenneth's photorealistic storefront concept (`public/rooms/arrival-photo.webp`, 1024x1024),
+  shown like a cover photo: desktop keeps the sign, upper windows and shopfront in view; phones show the whole
+  building above the hero card. Labeled "Concept rendering" (not the real building).
+- Hero line changed to "The Art of Living Well". Hotspots moved onto the new windows and door.
+- The layered illustrated Arrival art stays in `public/rooms` in case it is wanted again.

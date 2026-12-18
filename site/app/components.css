@@ -601,3 +601,24 @@ body:has(.proto-banner) .provisional-tag { top: calc(var(--header-h) + 46px); }
   .invite-card fieldset.field { grid-template-columns: 1fr; }
 }
 @media (max-width: 400px) { .arrival-actions { flex-wrap: nowrap; } }
+
+/* Photographic room (the Arrival): one image at its own aspect, filling the screen like object-fit: cover,
+   keeping --fy (a height percentage) in view. */
+.stage.stage-photo {
+  aspect-ratio: var(--ar);
+  width: max(100%, (100svh) * var(--ar));
+  top: var(--fy);
+  translate: -50% calc(var(--fy) * -1);
+}
+.room-arrival .stage.stage-photo { animation: approach-photo 2.4s var(--ease); }
+@keyframes approach-photo { from { scale: 1.08; opacity: 0.5; } }
+@media (max-width: 860px) {
+  .stage.stage-photo { width: auto; height: 100%; top: 0; translate: none; }
+  .arrival-title { white-space: normal; font-size: 36px !important; line-height: 1.05; }
+}
+/* Arrival photo: keep the menu readable over light brick; on phones the photo sits above the hero card */
+body:has(.room-arrival) .site-header.over-scene { background: linear-gradient(rgba(10, 20, 15, 0.7), rgba(10, 20, 15, 0)); }
+@media (max-width: 860px) {
+  .room-arrival .stage.stage-photo { height: calc(100% - var(--bottomnav-h) - 236px); }
+  .room-arrival .arrival-bar { background: var(--hunter-950); backdrop-filter: none; }
+}

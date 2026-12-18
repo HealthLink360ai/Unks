@@ -24,6 +24,10 @@ export type Scene = {
   focusX?: number;
   /** Image layers, back to front, with how far each drifts for parallax (px). */
   layers?: { src: string; drift: number }[];
+  /** A single photograph in place of layered art: its pixel size and which height (percent) to keep in view. */
+  photo?: { src: string; width: number; height: number; focusY: number };
+  /** Label shown on the art: illustrations and concept renderings are always marked as such. */
+  artLabel?: string;
   hotspots: Hotspot[];
 };
 
@@ -32,14 +36,16 @@ export const SCENES: Scene[] = [
     slug: "arrival",
     path: "/",
     name: "The Arrival",
-    tagline: "Come on in.",
+    tagline: "The Art of Living Well",
     description:
-      "A restored Baltimore storefront at dusk: warm light in the windows, the UNK'S sign over the door, and the door already open.",
+      "A historic Baltimore storefront in late-afternoon light: painted brick above a walnut shopfront, brass lamps, and the UNK'S sign over the door.",
+    photo: { src: "/rooms/arrival-photo.webp", width: 1024, height: 1024, focusY: 72 },
+    artLabel: "Concept rendering",
     focusX: 50,
     hotspots: [
-      { id: "front-door", x: 50.0, y: 78.3, label: "Come on in", kind: "room", target: "welcome" },
-      { id: "shop-window", x: 32.8, y: 76.3, label: "The Morning Ritual, in the window", kind: "link", target: "/market" },
-      { id: "restoration-window", x: 68.1, y: 76.3, label: "Building UNK'S", kind: "room", target: "building" },
+      { id: "front-door", x: 49.6, y: 74.5, label: "Come on in", kind: "room", target: "welcome" },
+      { id: "shop-window", x: 30.2, y: 72, label: "The Morning Ritual, in the window", kind: "link", target: "/market" },
+      { id: "restoration-window", x: 69.4, y: 72, label: "Building UNK'S", kind: "room", target: "building" },
     ],
   },
   {
@@ -131,6 +137,10 @@ export const SCENES: Scene[] = [
 // Layered room art from the redesign (design/rooms.json): back, mid and front at 1600x900.
 const DRIFT = { back: 0, mid: 10, front: 24 };
 for (const sc of SCENES) {
+  if (sc.photo) {
+    sc.layers = [{ src: sc.photo.src, drift: 0 }];
+    continue;
+  }
   sc.layers = (["back", "mid", "front"] as const).map((l) => ({ src: `/rooms/${sc.slug}-${l}.webp`, drift: DRIFT[l] }));
 }
 

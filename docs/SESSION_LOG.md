@@ -99,3 +99,10 @@ everything in the earlier open-questions list (Founding Member records, Supabase
 ## 2026-12-17 — Menu fix and tighter spacing
 - Menu drawer: the links were ivory text on an ivory panel (a later `.sheet` background rule overrode `.sheet-green`). The menu is now a light panel with dark links and gold section labels, with tighter line spacing. Axe on the open menu: 0 violations.
 - Editorial spacing reduced by about a third: section gaps 140→96px on desktop and 88→56px on phones; room titles and the NYE band are tighter.
+
+## 2026-12-18 — Going live (in progress)
+- Vercel project `unks-flagship` (team healthlink360s-projects) imports HealthLink360ai/Unks, root `site`, Next.js preset. Env: NEXT_PUBLIC_DEMO_COMMERCE=false, NEXT_PUBLIC_SITE_URL=https://www.unksbytru.com, SUPABASE_URL (Production). SUPABASE_SERVICE_ROLE_KEY and the admin login are added by Kenneth.
+- GitHub `main` fast-forwarded to `flagship-v1` (Vercel's production branch). The POS file is unchanged.
+- Supabase project "Unks" (rjxbrdjerxdttrdopsmz, HealthLink360 org, us-east-1): migration applied. 19 tables, RLS on all; seeds loaded; revenue/inventory views closed to anon.
+- Migration fixes: revenue_targets unique index now uses NULLS NOT DISTINCT; internal views are security_invoker and revoked from anon/authenticated.
+- DNS before the switch (GoDaddy), kept for rollback: A @ 162.159.143.30 and 172.66.3.26; CNAME www → custom-domains.chatgpt.site. Kept untouched: MX (Google), CNAME pay, TXT google verification, NS, _domainconnect.

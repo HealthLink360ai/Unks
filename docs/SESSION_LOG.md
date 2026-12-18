@@ -95,3 +95,7 @@ everything in the earlier open-questions list (Founding Member records, Supabase
 - Motion: fade-in on scroll, slow zoom on hover, slight hero drift. All of it is off for reduced motion.
 - The immersive Room component is kept in code (components/Room.tsx) but no longer routed.
 - Checks: build OK; axe 0 violations on 7 pages; drawer/Escape and bag tests pass; prototype test passes.
+
+## 2026-12-17 — Menu fix and tighter spacing
+- Menu drawer: the links were ivory text on an ivory panel (a later `.sheet` background rule overrode `.sheet-green`). The menu is now a light panel with dark links and gold section labels, with tighter line spacing. Axe on the open menu: 0 violations.
+- Editorial spacing reduced by about a third: section gaps 140→96px on desktop and 88→56px on phones; room titles and the NYE band are tighter.

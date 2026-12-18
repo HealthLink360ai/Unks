@@ -104,7 +104,7 @@ export function SiteChrome() {
         </Link>
       </nav>
 
-      <Sheet open={menuOpen} onClose={() => setMenuOpen(false)} label="Menu" side="left" tone="green">
+      <Sheet open={menuOpen} onClose={() => setMenuOpen(false)} label="Menu" side="left" tone="ivory">
         <MenuContents />
       </Sheet>
       <Sheet open={mapOpen} onClose={() => setMapOpen(false)} label="Map of the house" side="center" tone="ivory">

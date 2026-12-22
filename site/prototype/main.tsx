@@ -10,6 +10,7 @@ import "@fontsource/dm-sans/400.css";
 import "@fontsource/dm-sans/500.css";
 import "../app/globals.css";
 import "../app/components.css";
+import "../app/flagship.css";
 import "./prototype.css";
 import { Suspense, useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
@@ -28,6 +29,7 @@ import Preview from "@/app/preview/page";
 import Catering from "@/app/catering/page";
 import Events from "@/app/events/page";
 import Account from "@/app/account/page";
+import Privacy from "@/app/privacy/page";
 import NotFound from "@/app/not-found";
 import { getProduct } from "@/lib/catalog";
 import { getEvent } from "@/lib/events";
@@ -81,6 +83,7 @@ function App() {
   else if (pathname === "/preview") view = <Preview />;
   else if (pathname === "/catering") view = <Catering />;
   else if (pathname === "/events") view = <Events />;
+  else if (pathname === "/privacy") view = <Privacy />;
   else if (pathname === "/account") view = <Account />;
   else view = <NotFound />;
   return (

@@ -29,7 +29,7 @@ export function ProductArt({ product, size = "md" }: { product: Product; size?: 
   return (
     <div className={`product-art art-${size}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={asset(PRODUCT_PHOTO[product.slug] ?? PRODUCT_PHOTO["signature-coffee"])} alt={`${product.name}, packaging render`} width={1000} height={1250} loading="lazy" decoding="async" />
+      <img src={asset(PRODUCT_PHOTO[product.slug] ?? PRODUCT_PHOTO["signature-coffee"])} alt={`${product.name}, concept rendering`} width={1040} height={1300} loading="lazy" decoding="async" />
     </div>
   );
 }

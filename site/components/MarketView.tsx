@@ -1,94 +1,74 @@
 import Link from "next/link";
-import { COLLECTIONS, formatPrice, visibleProducts } from "@/lib/catalog";
+import { COLLECTIONS, formatPrice, visibleProducts, type Product } from "@/lib/catalog";
 import { asset } from "@/lib/assets";
 import { AvailabilityBadge, ProductArt } from "./ProductBits";
 import { View3DButton } from "./Product3D";
 
+function Tile({ product: p, big }: { product: Product; big?: boolean }) {
+  return (
+    <li className={`tile ${big ? "big" : ""}`}>
+      <div className="tile-ph">
+        <Link href={`/products/${p.slug}`} tabIndex={-1} aria-hidden="true">
+          <ProductArt product={p} />
+        </Link>
+        <View3DButton slug={p.slug} />
+      </div>
+      <div className="tile-row">
+        <h3 className="tile-name">
+          <Link href={`/products/${p.slug}`}>{p.name}</Link>
+        </h3>
+        <span className="tile-price">{formatPrice(p.priceCents)}</span>
+      </div>
+      <p className="tile-short">{p.short}</p>
+      <AvailabilityBadge product={p} />
+    </li>
+  );
+}
+
 export function MarketView({ collection }: { collection?: string }) {
   const col = COLLECTIONS[0];
+  const open = COLLECTIONS.filter((c) => c.active);
   const products = visibleProducts().filter((p) => !collection || p.collection === collection);
   const singles = products.filter((p) => p.family !== "bundle");
   const bundles = products.filter((p) => p.family === "bundle");
   return (
     <>
-      <section className="wrap market-hero">
-        <div className="market-hero-words">
-          <p className="kicker">Bring Unkle home.</p>
-          <h1 className="display-xl">{collection ? col.name : "The Market"}</h1>
-          <p className="lead">{col.lead}</p>
+      <section className="ritual-hero market-top">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={asset("/products/ritual-wide.webp")} width={1920} height={1080} fetchPriority="high"
+          alt="The Morning Ritual on a marble counter: coffee and hibiscus tea tins, a cup of each, and the green apron on a brass hook" />
+        <div className="ritual-words">
+          <h1>{collection ? col.name : "The Market"}</h1>
+          <p>{col.lead}</p>
         </div>
-        <Link href="/house/eat" className="market-hero-card">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={asset("/rooms/eat-photo-1600.webp")} alt="" width={1600} height={900} />
-          <span className="tag-prov">Concept rendering</span>
-          <span className="market-hero-caption">
-            <span className="kicker on-dark">A first look · {col.season}</span>
-            <span className="market-hero-title">{col.name}</span>
-            <span className="market-hero-link">See the Morning Ritual in Unkle&apos;s kitchen</span>
-          </span>
-        </Link>
       </section>
-      <nav aria-label="Collections" className="wrap collections">
-        <span className="kicker">Collections</span>
-        <Link href="/market" aria-current={!collection ? "page" : undefined}>All</Link>
-        {COLLECTIONS.filter((c) => c.active).map((c) => (
-          <Link key={c.slug} href={`/market/${c.slug}`} aria-current={collection === c.slug ? "page" : undefined}>
-            {c.name}
-          </Link>
-        ))}
-      </nav>
-      <section className="wrap market-section" aria-labelledby="products-title">
-        <p className="kicker" id="products-title">Products</p>
-        <div className="tile-grid">
-          {singles.map((p) => (
-            <article key={p.slug} className="tile">
-              <div className="tile-ph">
-                <Link href={`/products/${p.slug}`} tabIndex={-1} aria-hidden="true">
-                  <ProductArt product={p} />
-                </Link>
-                <View3DButton slug={p.slug} />
-              </div>
-              <div className="tile-row">
-                <h2 className="tile-name">
-                  <Link href={`/products/${p.slug}`}>{p.name}</Link>
-                </h2>
-                <span className="tile-price">{formatPrice(p.priceCents)}</span>
-              </div>
-              <AvailabilityBadge product={p} />
-            </article>
+      {open.length > 1 && (
+        <nav aria-label="Collections" className="wrap-wide collections">
+          <Link href="/market" aria-current={!collection ? "page" : undefined}>All</Link>
+          {open.map((c) => (
+            <Link key={c.slug} href={`/market/${c.slug}`} aria-current={collection === c.slug ? "page" : undefined}>
+              {c.name}
+            </Link>
           ))}
-        </div>
+        </nav>
+      )}
+      <section className="wrap-wide market-section" aria-labelledby="products-title">
+        <h2 id="products-title">{collection ? "The collection" : `${col.name}, ${col.season}`}</h2>
+        <ul className="tile-grid">
+          {singles.map((p) => <Tile key={p.slug} product={p} />)}
+        </ul>
       </section>
       {bundles.length > 0 && (
-        <section className="wrap market-section" aria-labelledby="bundles-title">
-          <div className="section-head">
-            <p className="kicker">Gathered together</p>
-            <h2 id="bundles-title" className="section-italic">The Morning Ritual, as a gift</h2>
-          </div>
-          <div className="tile-grid two">
-            {bundles.map((p) => (
-              <article key={p.slug} className="tile">
-                <div className="tile-ph wide">
-                  <Link href={`/products/${p.slug}`} tabIndex={-1} aria-hidden="true">
-                    <ProductArt product={p} />
-                  </Link>
-                  <View3DButton slug={p.slug} />
-                </div>
-                <div className="tile-row">
-                  <h3 className="tile-name">
-                    <Link href={`/products/${p.slug}`}>{p.name}</Link>
-                  </h3>
-                  <span className="tile-price">{formatPrice(p.priceCents)}</span>
-                </div>
-                <p className="micro">{p.short}</p>
-              </article>
-            ))}
-          </div>
+        <section className="wrap-wide market-section" aria-labelledby="bundles-title">
+          <h2 id="bundles-title">Ready to give</h2>
+          <ul className="tile-grid two">
+            {bundles.map((p) => <Tile key={p.slug} product={p} big />)}
+          </ul>
         </section>
       )}
-      <section className="wrap market-note">
+      <section className="wrap-wide market-note">
         <p className="micro">
-          Prices are provisional until final supplier costs are confirmed. Details marked &ldquo;to be confirmed&rdquo; will be completed before launch.
+          Images are concept renderings of the packaging. Prices are provisional until final supplier costs are confirmed.
         </p>
       </section>
     </>

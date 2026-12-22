@@ -47,7 +47,7 @@ await esbuild.build({
   tsconfig: path.join(root, "tsconfig.json"),
   define: {
     "process.env.NODE_ENV": '"production"',
-    "process.env.NEXT_PUBLIC_DEMO_COMMERCE": '"true"',
+    "process.env.NEXT_PUBLIC_DEMO_COMMERCE": '"false"',
     "process.env.NEXT_PUBLIC_POSTHOG_KEY": '""',
     "process.env.NEXT_PUBLIC_POSTHOG_HOST": '""',
   },
@@ -61,8 +61,8 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UNK'S virtual flagship prototype</title>
-<meta name="claude:search" content="An interactive prototype of a lifestyle brand's virtual flagship store: walk through richly illustrated rooms of a historic brick storefront at dusk, click objects to open product drawers, turn coffee and tea tins in 3D, and shop a small curated market. It resembles an immersive e-commerce site with a floor-plan map, shopping bag, guest list and an engraved-style private event invitation.">
+<title>UNK'S by The Rich Unkle</title>
+<meta name="claude:search" content="A working preview of the website of a lifestyle house and shop. Scrolling walks up to a photographed storefront, its double doors swing open, and a hall with four arches leads to a kitchen, social club, retreat and market. Visitors browse rooms, look at coffee, tea and an apron in pictures and 3D, and try the guest list form. Editorial look in ivory, hunter green and gold with large photographs.">
 <meta name="theme-color" content="#1B3A2D">
 <style>${css}</style>
 </head>

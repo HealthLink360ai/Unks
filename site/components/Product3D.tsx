@@ -73,13 +73,13 @@ export function Product3D({ product, compact = false }: { product: Product; comp
 }
 
 /** Product imagery with a 3D / illustration switch. */
-export function ProductMedia({ product, initial = "3d", compact = false }: { product: Product; initial?: "3d" | "art"; compact?: boolean }) {
+export function ProductMedia({ product, initial = "art", compact = false }: { product: Product; initial?: "3d" | "art"; compact?: boolean }) {
   const [mode, setMode] = useState<"3d" | "art">(initial);
   return (
     <div className="product-media">
       <div className="media-tabs" role="group" aria-label="How to view this product">
-        <button type="button" aria-pressed={mode === "3d"} onClick={() => setMode("3d")}>3D view</button>
-        <button type="button" aria-pressed={mode === "art"} onClick={() => setMode("art")}>Illustration</button>
+        <button type="button" aria-pressed={mode === "art"} onClick={() => setMode("art")}>Picture</button>
+        <button type="button" aria-pressed={mode === "3d"} onClick={() => setMode("3d")}>Turn it in 3D</button>
       </div>
       {mode === "3d" ? <Product3D product={product} compact={compact} /> : <ProductArt product={product} size={compact ? "md" : "lg"} />}
     </div>

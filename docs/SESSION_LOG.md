@@ -106,3 +106,27 @@ everything in the earlier open-questions list (Founding Member records, Supabase
 - Supabase project "Unks" (rjxbrdjerxdttrdopsmz, HealthLink360 org, us-east-1): migration applied. 19 tables, RLS on all; seeds loaded; revenue/inventory views closed to anon.
 - Migration fixes: revenue_targets unique index now uses NULLS NOT DISTINCT; internal views are security_invoker and revoked from anon/authenticated.
 - DNS before the switch (GoDaddy), kept for rollback: A @ 162.159.143.30 and 172.66.3.26; CNAME www → custom-domains.chatgpt.site. Kept untouched: MX (Google), CNAME pay, TXT google verification, NS, _domainconnect.
+
+## 2026-12-22: Flagship v2 (branch `flagship-v2`)
+Kenneth asked to improve the site and take it as far as possible. Built on `flagship-v1`; `main` and `flagship-v1` are untouched.
+
+**Home**
+- New entrance (`components/Entrance.tsx`): scrolling walks up to the storefront photo, its own double doors swing open and the Welcome Hall appears, with the four arches as links. "Come on in" plays the walk. Still photo and a plain link with reduced motion or no scripts.
+- "Have you eaten?" carried over from the site that is live today, with a greeting by the clock in Baltimore.
+- New order: Eat, the Morning Ritual, Play and Heal, the three brand lines, the restoration, Midnight at Unkle's, the Guest List.
+
+**Product imagery**
+- Flat illustrations replaced by path-traced concept renders (Blender) in the light of the room photos. Source: `site/design/product-renders/`. Still labeled as concept renderings.
+- Product pages open on the picture; the 3D view is one tap away.
+
+**Pages**
+- Rooms: copy now speaks to the visitor (`invitation` in `lib/scenes.ts`); photo descriptions became alt text. Each story has its own close-up crop.
+- Market and product pages rebuilt; the oversized "Pairs well with" images are fixed. "To be confirmed" rows became one honest sentence.
+- New `/privacy` page describing what the code does today. Kenneth to review it as counsel.
+- Past events drop off the home, Play and Events pages by themselves (`endsAt` in `lib/events.ts`).
+- Type: small tracked capitals replaced with sentence case at readable sizes. All v2 styles are in `app/flagship.css`.
+- Share image (`public/og.jpg`), organization data for search engines, sitemap updated.
+
+**Checked:** production build; axe WCAG 2.2 AA on 14 pages at desktop and phone widths, 0 violations; entrance, drawers, waitlist sign-up and 3D view tested in the browser.
+
+**Open:** the Supabase secret key in Vercel (Kenneth), then the domain switch; product specs; a public contact email; Founding Member records.

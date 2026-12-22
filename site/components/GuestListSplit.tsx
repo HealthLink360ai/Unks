@@ -12,8 +12,7 @@ export function GuestListSplit({ interest }: { interest?: string }) {
         <p className="gl-quote">&ldquo;The food is the invitation. The community is the product. The healing is the outcome.&rdquo;</p>
       </div>
       <div className="gl-body">
-        <p className="kicker">The Guest List</p>
-        <h1>Your name is on the list.</h1>
+        <h1>Put your name on the list.</h1>
         <p className="lead">Not a newsletter. An open door: the first word on everything happening at Unkle&apos;s.</p>
         <GuestListForm source="guest-list-page" interest={interest} />
         <p className="micro gl-members">Founding Members: your membership benefits will appear in your account when sign-in opens.</p>

@@ -10,9 +10,8 @@ export const metadata: Metadata = {
 export default function Catering() {
   return (
     <main id="main" className="page">
-      <section className="market-hero">
-        <div className="wrap">
-          <p className="kicker">Eat. · Catering and private dining</p>
+      <section className="page-head">
+        <div className="wrap-wide">
           <h1>Set the table for your guests.</h1>
           <p className="lead">
             Corporate catering, private dinners, culinary demonstrations, Chat &amp; Chew experiences, holiday gatherings and special occasions.

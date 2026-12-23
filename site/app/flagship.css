@@ -308,3 +308,5 @@ figure.ed-frame.bleed img { aspect-ratio: auto; }
 .gl-form .interest-grid label.check { gap: 10px; min-height: 0; margin: 0; padding: 6px 0; }
 .gl-form .interest-grid .check input { margin: 0; min-height: 0; padding: 0; }
 @media (max-width: 480px) { .gl-form .interest-grid { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0 8px; } .gl-form .interest-grid label.check { gap: 7px; } }
+
+.footer-logo { display: inline-block; }

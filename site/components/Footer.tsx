@@ -6,13 +6,14 @@ export function Footer() {
     <footer className="site-footer">
       <div className="wrap-wide footer-grid">
         <div>
-          <Logo tone="ivory" height={84} />
+          <Link href="/" aria-label="UNK'S home page" className="footer-logo"><Logo tone="ivory" height={84} /></Link>
           <p className="footer-pillars">Eat. Play. Heal.</p>
           <p className="muted-ivory">A Baltimore lifestyle house by The Rich Unkle.</p>
         </div>
         <nav aria-label="Footer">
           <ul>
             <li className="foot-head">The house</li>
+            <li><Link href="/">Home</Link></li>
             <li><Link href="/house">The Welcome Hall</Link></li>
             <li><Link href="/house/eat">The Kitchen</Link></li>
             <li><Link href="/house/play">The Social Club</Link></li>

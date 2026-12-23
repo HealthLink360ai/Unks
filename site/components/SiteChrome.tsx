@@ -43,7 +43,7 @@ export function SiteChrome() {
           <button className="icon-btn hide-desktop" onClick={() => setMenuOpen(true)} aria-label="Open menu">
             <Icon name="menu" />
           </button>
-          <Link href="/house" className="hdr-logo" aria-label="UNK'S, go to the Welcome Hall">
+          <Link href="/" className="hdr-logo" aria-label="UNK'S home page">
             <Logo tone="green" height={44} />
           </Link>
           <nav aria-label="Pillars" className="hdr-pillars hide-mobile">
@@ -122,12 +122,12 @@ function MenuContents() {
     {
       title: "The house",
       links: [
+        ["Home", "/"],
         ["The Welcome Hall", "/house"],
         ["Eat. The Kitchen", "/house/eat"],
         ["Play. The Social Club", "/house/play"],
         ["Heal. The Retreat", "/house/heal"],
         ["Building UNK'S", "/house/building"],
-        ["Step outside", "/?street=1"],
       ],
     },
     {

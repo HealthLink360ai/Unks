@@ -14,7 +14,7 @@ export default function Privacy() {
         <p className="lead">We keep what you give us, use it for what you gave it for, and don&apos;t sell it.</p>
 
         <h2>What you give us</h2>
-        <p><strong>The Guest List and waitlists.</strong> Your email, your first name if you share it, what you&apos;d like to hear about, any product you&apos;re waiting for, and when you agreed to receive letters.</p>
+        <p><strong>The Guest List and waitlists.</strong> Your name if you share it, your email, what you&apos;d like to hear about, any product you&apos;re waiting for, and when you agreed to receive letters.</p>
         <p><strong>Catering and private dining.</strong> Your contact details and what you tell us about your occasion, so we can reply with a proposal.</p>
         <p><strong>Private events.</strong> Your name, email, reply, guest&apos;s name and any dietary needs you choose to mention, so we can host you well. An RSVP does not add you to the Guest List unless you tick that box.</p>
 

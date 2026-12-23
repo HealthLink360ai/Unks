@@ -23,11 +23,11 @@ function formData(form: HTMLFormElement) {
 }
 
 const INTERESTS: [string, string][] = [
-  ["food", "Food and recipes"],
-  ["home", "Home and design"],
-  ["products", "Products and collections"],
-  ["events", "Events and experiences"],
-  ["wellness", "Wellness and intentional living"],
+  ["food", "Food"],
+  ["home", "Home"],
+  ["products", "Products"],
+  ["events", "Events"],
+  ["wellness", "Wellness"],
   ["building", "Building UNK'S"],
 ];
 
@@ -69,12 +69,18 @@ export function GuestListForm({
     >
       <div className={compact ? "" : "form-grid"}>
         {!compact && (
-          <div className="field">
-            <label htmlFor={`gl-name-${source}`}>First name</label>
-            <input id={`gl-name-${source}`} name="name" autoComplete="given-name" />
-          </div>
+          <>
+            <div className="field">
+              <label htmlFor={`gl-name-${source}`}>First name</label>
+              <input id={`gl-name-${source}`} name="name" required autoComplete="given-name" />
+            </div>
+            <div className="field">
+              <label htmlFor={`gl-last-${source}`}>Last name</label>
+              <input id={`gl-last-${source}`} name="last_name" required autoComplete="family-name" />
+            </div>
+          </>
         )}
-        <div className="field">
+        <div className="field full-row">
           <label htmlFor={`gl-email-${source}`}>Email</label>
           <input id={`gl-email-${source}`} name="email" type="email" required autoComplete="email" />
         </div>

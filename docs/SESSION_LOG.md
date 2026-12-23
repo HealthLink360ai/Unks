@@ -130,3 +130,5 @@ Kenneth asked to improve the site and take it as far as possible. Built on `flag
 **Checked:** production build; axe WCAG 2.2 AA on 14 pages at desktop and phone widths, 0 violations; entrance, drawers, waitlist sign-up and 3D view tested in the browser.
 
 **Open:** the Supabase secret key in Vercel (Kenneth), then the domain switch; product specs; a public contact email; Founding Member records.
+
+**Later the same day (Kenneth's note):** the Guest List form asks for first name, last name and email; the interests are shortened and sit in two rows of three. New migration `20261222000000_guest_list_last_name.sql` must be run in Supabase before this version goes live.

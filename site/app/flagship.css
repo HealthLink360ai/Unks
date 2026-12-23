@@ -301,3 +301,10 @@ figure.ed-frame.bleed img { aspect-ratio: auto; }
   .footer-grid nav { grid-template-columns: 1fr 1fr; }
   .site-footer { padding-top: 64px; }
 }
+
+/* ---------- Guest List form: names side by side, email below, interests in two rows of three ---------- */
+.form-grid .full-row { grid-column: 1 / -1; }
+.gl-form .interest-grid { grid-template-columns: repeat(3, max-content); gap: 0 36px; padding-bottom: 12px; }
+.gl-form .interest-grid label.check { gap: 10px; min-height: 0; margin: 0; padding: 6px 0; }
+.gl-form .interest-grid .check input { margin: 0; min-height: 0; padding: 0; }
+@media (max-width: 480px) { .gl-form .interest-grid { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0 8px; } .gl-form .interest-grid label.check { gap: 7px; } }

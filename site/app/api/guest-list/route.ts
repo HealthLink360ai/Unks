@@ -13,10 +13,12 @@ export async function POST(req: Request) {
   if (body.consent !== "yes") return NextResponse.json({ error: "Please confirm you'd like to receive letters." }, { status: 400 });
   const interests = ([] as unknown[]).concat(body.interests ?? []).map((v) => clean(v, 20)).filter((v) => ALLOWED.includes(v));
   const product = clean(body.waitlistProduct, 80);
+  const lastName = clean(body.last_name, 80);
   try {
     await insertRow("guest_list", {
       email,
       first_name: clean(body.name, 80) || null,
+      ...(lastName ? { last_name: lastName } : {}),
       interests,
       source: clean(body.source, 80) || "site",
       marketing_consent: true,

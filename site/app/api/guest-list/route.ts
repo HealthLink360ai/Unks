@@ -22,16 +22,22 @@ export async function POST(req: Request) {
     // One email per address and product, so the form can't be used to fill someone's inbox.
     const before = (await listRows("guest_list", { email })) as { waitlist_product: string | null }[];
     greet = !before.some((r) => (r.waitlist_product ?? null) === (waitlist?.slug ?? null)) && before.length < 8;
-    await insertRow("guest_list", {
+    const row = {
       email,
       first_name: firstName,
-      ...(lastName ? { last_name: lastName } : {}),
       interests,
       source: clean(body.source, 80) || "site",
       marketing_consent: true,
       consent_at: new Date().toISOString(),
       waitlist_product: waitlist?.slug ?? null,
-    });
+    };
+    try {
+      await insertRow("guest_list", lastName ? { ...row, last_name: lastName } : row);
+    } catch (e) {
+      // Until the last_name migration has been run, keep the full name in first_name rather than lose the sign-up.
+      if (!lastName || !String(e).includes("last_name")) throw e;
+      await insertRow("guest_list", { ...row, first_name: [firstName, lastName].filter(Boolean).join(" ") });
+    }
   } catch (e) {
     console.error(e);
     return NextResponse.json({ error: "We couldn't save that just now. Please try again shortly." }, { status: 503 });

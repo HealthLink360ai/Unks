@@ -136,3 +136,8 @@ Kenneth asked to improve the site and take it as far as possible. Built on `flag
 The logo (header and footer) now goes to the home page, and "Home" is first in the menu and footer.
 
 **Brevo:** added email sending (see README, "Email"). Tested against a stand-in for Brevo's API; not yet tested with a real account. Needs in Vercel: `BREVO_API_KEY`, `BREVO_LIST_ID`, `EMAIL_FROM`, `EMAIL_POSTAL_ADDRESS`, optionally `EMAIL_NOTIFY` and `EMAIL_REPLY_TO`; and unksbytru.com verified in Brevo.
+
+## 2026-12-23: Launch
+- Kenneth asked to get the site live. `main` (Vercel's production branch) fast-forwarded to `flagship-v2`. Previous `main`: 1692d7a.
+- Sign-ups no longer depend on the last-name migration: until it is run, the full name is kept in first_name.
+- Domain not switched yet. Rollback records are in the 2026-12-18 entry.

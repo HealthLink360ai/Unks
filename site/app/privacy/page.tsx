@@ -25,11 +25,11 @@ export default function Privacy() {
         <p>We only count visits if you say yes when asked. We don&apos;t run ads.</p>
 
         <h2>Who helps us run the house</h2>
-        <p>The site is hosted by Vercel and the information above is stored with Supabase. When ordering opens, payments will be handled by Stripe, and we will never see your full card number.</p>
+        <p>The site is hosted by Vercel and the information above is stored with Supabase. Our emails are sent through Brevo, which holds your name, your email address and the messages we send you. When ordering opens, payments will be handled by Stripe, and we will never see your full card number.</p>
         <p>HealthLink360 is a separate company. UNK&apos;S does not collect health records or share your information with it.</p>
 
         <h2>Seeing, correcting or deleting your information</h2>
-        <p>Send a note through our <Link className="text-link" href="/catering">inquiry form</Link>, choose &ldquo;Something else&rdquo; and write &ldquo;privacy request.&rdquo; You can leave the Guest List at any time.</p>
+        <p>Send a note through our <Link className="text-link" href="/catering">inquiry form</Link>, choose &ldquo;Something else&rdquo; and write &ldquo;privacy request.&rdquo; You can leave the Guest List at any time with the unsubscribe link in our letters.</p>
       </article>
       <Footer />
     </main>

@@ -16,6 +16,8 @@ export function supabase(): SupabaseClient | null {
   return client;
 }
 
+export const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.unksbytru.com").replace(/\/$/, "");
+
 export const storageMode = () => (supabase() ? "supabase" : "local");
 
 const DATA_DIR = path.join(process.cwd(), ".data");
@@ -54,6 +56,17 @@ export async function listRows(table: string, filter?: Record<string, string>) {
   } catch {
     return [];
   }
+}
+
+/** Stops marketing for every sign-up made with this address. */
+export async function unsubscribeRow(email: string) {
+  const sb = supabase();
+  if (!sb) {
+    if (process.env.VERCEL) throw new Error("Database is not connected yet.");
+    return insertRow("unsubscribes", { email });
+  }
+  const { error } = await sb.from("guest_list").update({ marketing_consent: false, unsubscribed_at: new Date().toISOString() }).eq("email", email);
+  if (error) throw new Error(`guest_list: ${error.message}`);
 }
 
 export function hashToken(token: string) {

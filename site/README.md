@@ -17,11 +17,12 @@ Next.js 15 + React 19, Supabase, Stripe. Built from the master brief and the bui
 | `/preview` | QR landing page for the NYE gift set, with Guest List signup |
 | The Guest List | Signup with interests and explicit consent; product waitlists |
 | Catering | Inquiry form with all 12 fields from the brief |
+| Email | Brevo (`lib/email.ts`, wording and layout in `lib/emailTemplates.ts`): Guest List welcome, waitlist, inquiry and RSVP confirmations, a notice to the house, signed unsubscribe links. Consenting guests are added to the Brevo list. Off until `BREVO_API_KEY` and `EMAIL_FROM` are set |
 | Analytics | Event tracking with Explore vs Shop mode, sent only after consent |
 | Database | `supabase/migrations/…_flagship_core.sql`: full schema, inventory ledger, revenue views, row-level security on every table, Morning Ritual seed, 2027 targets |
 
 Not yet built (later milestones): customer sign-in, admin for products, rooms and inquiries, journal,
-public ticketing, email sending, inventory reservation at checkout, Square import.
+public ticketing, inventory reservation at checkout, Square import.
 
 ## Rules that are already enforced
 
@@ -54,7 +55,7 @@ Prototype invite link: `http://localhost:3000/invite/preview-guest`.
 
 ## Go live for Midnight at Unkle's (checklist)
 
-1. Create a Supabase project. In its SQL editor, run `supabase/migrations/20261217000000_flagship_core.sql`.
+1. Create a Supabase project. In its SQL editor, run the files in `supabase/migrations/` in order.
 2. Create a Vercel project from this repo with **Root Directory = `site`**, branch `flagship-v1`.
 3. In Vercel, add the environment variables from `.env.example`:
    `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `NYE_ADDRESS`, `NYE_TIME`, `ADMIN_USER`, `ADMIN_PASSWORD`, `NEXT_PUBLIC_SITE_URL`.

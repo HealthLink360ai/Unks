@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
+import { confirmRsvp, welcomeGuest } from "@/lib/email";
 import { clean, findInvitation, insertRow, isEmail, listRows } from "@/lib/store";
 import { getEvent, privateEventDetails } from "@/lib/events";
 
@@ -51,6 +52,20 @@ export async function POST(req: Request) {
     console.error(e);
     return NextResponse.json({ error: "We couldn't save your RSVP just now. Please try again shortly." }, { status: 503 });
   }
+  const details = attending ? privateEventDetails(eventSlug) : null;
+  after(async () => {
+    await confirmRsvp({
+      email,
+      name,
+      event: event.name,
+      date: event.dateLabel,
+      status: waitlisted ? "waitlisted" : attending ? "attending" : "declined",
+      plusOne: attending && invite.plus_one_allowed ? clean(body.plus_one_name, 120) : null,
+      dietary: attending ? clean(body.dietary, 500) : null,
+      details,
+    });
+    if (body.marketing_consent === "yes") await welcomeGuest({ email, first: name.split(" ")[0], greet: false });
+  });
   // Private details are only released after a valid, attending RSVP.
-  return NextResponse.json({ ok: true, waitlisted, details: attending ? privateEventDetails(eventSlug) : null });
+  return NextResponse.json({ ok: true, waitlisted, details });
 }

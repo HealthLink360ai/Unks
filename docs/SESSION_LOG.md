@@ -134,3 +134,5 @@ Kenneth asked to improve the site and take it as far as possible. Built on `flag
 **Later the same day (Kenneth's note):** the Guest List form asks for first name, last name and email; the interests are shortened and sit in two rows of three. New migration `20261222000000_guest_list_last_name.sql` must be run in Supabase before this version goes live.
 
 The logo (header and footer) now goes to the home page, and "Home" is first in the menu and footer.
+
+**Brevo:** added email sending (see README, "Email"). Tested against a stand-in for Brevo's API; not yet tested with a real account. Needs in Vercel: `BREVO_API_KEY`, `BREVO_LIST_ID`, `EMAIL_FROM`, `EMAIL_POSTAL_ADDRESS`, optionally `EMAIL_NOTIFY` and `EMAIL_REPLY_TO`; and unksbytru.com verified in Brevo.

@@ -17,13 +17,13 @@ export type EventInfo = {
 export const EVENTS: EventInfo[] = [
   {
     slug: "midnight-at-unkles",
-    name: "Midnight at Unkle's",
-    kicker: "A private preview",
+    name: "The Year of the Goat",
+    kicker: "By invitation only",
     dateLabel: "New Year's Eve, December 31, 2026",
     endsAt: "2027-01-01T06:00:00-05:00",
     visibility: "private",
     summary:
-      "An intimate evening introducing the UNK'S lifestyle and the Morning Ritual collection. By invitation only.",
+      "Join The Rich Unkle for a midnight toast and a first taste of the Morning Ritual collection.",
     capacity: 30,
     plusOnesAllowed: true,
   },

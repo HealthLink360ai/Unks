@@ -171,3 +171,14 @@ export async function blockInBrevo(email: string) {
   if (!key()) return;
   await brevo("/contacts", { email: clean(email, 254), emailBlacklisted: true, updateEnabled: true });
 }
+
+export async function sendNye(to:string, first:string, count:number, instructions:string|null) {
+  if (!emailReady()) return false;
+  await send(to, {
+    subject: instructions ? "Your invitation | The Year of the Goat" : "Waitlist | The Year of the Goat",
+    heading: instructions ? "I saved you a seat, "+first+"." : "You’re on the waitlist, "+first+".",
+    paragraphs: instructions ? ["Your RSVP is confirmed for "+count+".", instructions] : ["We’ll reach out if space opens up for your party."],
+    closing: instructions ? "Please keep these details between us. See you at ten, The Rich Unkle" : "The Rich Unkle"
+  }, {tag:"rsvp"});
+  return true;
+}

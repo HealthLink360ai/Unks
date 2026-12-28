@@ -27,6 +27,7 @@ export default function Events() {
             <h2>{e.name}</h2>
             <p className="nye-date">{e.dateLabel}</p>
             <p>{e.summary}</p>
+            {e.slug==="midnight-at-unkles" && <a className="btn" href="/events/the-year-of-the-goat">RSVP with passcode</a>}
           </article>
         ))}
         </div>

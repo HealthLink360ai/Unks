@@ -4,18 +4,28 @@ export function Goat(){
  const image=useRef<HTMLImageElement>(null);
  useEffect(()=>{
  const controller=new AbortController();
- let frames:string[]=[],index=-1;
- const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
- function draw(){
- if(!frames.length||!image.current)return;
- const n=still?0:Math.round(Math.min(1,Math.max(0,window.scrollY/(innerHeight*.78)))*(frames.length-1));
- if(index!==n){image.current.src=frames[n];index=n}
+ const motion=matchMedia("(prefers-reduced-motion: reduce)");
+ let timer:number|undefined;
+ let frames:string[]=[],step=0;
+ function play(){
+   window.clearInterval(timer);
+   if(!image.current||!frames.length)return;
+   if(motion.matches)step=0;
+   const tick=()=>{
+     const last=frames.length-1;
+     const i=last-Math.abs(last-step);
+     if(image.current)image.current.src=frames[i];
+     step=(step+1)%(last*2);
+   };
+   tick();
+   if(!document.hidden&&!motion.matches&&frames.length>1)timer=window.setInterval(tick,1000/12);
  }
- fetch("/nye-goat.json",{signal:controller.signal}).then(r=>r.json()).then(f=>{frames=f;draw()}).catch(()=>{});
- window.addEventListener("scroll",draw,{passive:true});
- return ()=>{controller.abort();window.removeEventListener("scroll",draw)};
+ fetch("/nye-goat.json",{signal:controller.signal}).then(r=>r.json()).then(f=>{frames=f;play()}).catch(()=>{});
+ motion.addEventListener("change",play);
+ document.addEventListener("visibilitychange",play);
+ return ()=>{controller.abort();window.clearInterval(timer);motion.removeEventListener("change",play);document.removeEventListener("visibilitychange",play)};
  },[]);
- return <div className="goatArt"><img ref={image} alt="A red origami goat in a pool of light"/><small>Scroll to turn ↓</small></div>
+ return <div className="goatArt"><img ref={image} alt="A red origami goat in a pool of light"/></div>
 }
 const messages:Record<string,string>={
 denied:"That passcode didn’t match. Check the capitalization on your invitation.",

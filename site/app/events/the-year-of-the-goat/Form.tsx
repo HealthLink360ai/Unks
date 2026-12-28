@@ -33,8 +33,8 @@ limited:"Too many attempts. Please try again in ten minutes.",
 closed:"RSVPs are closed for this evening.",
 invalid:"Check your name, email, phone number and party size.",
 offline:"We couldn’t reach the guest book. Please try again shortly.",
-attending:"You’re on the list. Check your email for your private arrival instructions.",
-pending:"Your place is saved. Your private arrival instructions are pending. If you have questions, contact The Rich Unkle directly.",
+attending:"You’re on the list. We’ll text your arrival details on December 30.",
+pending:"Your place is saved. We’ll text your arrival details on December 30.",
 duplicate:"We already have an RSVP for that email. Please contact your host for changes.",
 waitlisted:"You’re on the waitlist. We’ll reach out if room opens up."
 };
@@ -59,9 +59,9 @@ export default function Form(){
  <label>First name<input id="firstGuest" autoComplete="given-name" name="first" required maxLength={60}/></label>
  <label>Last name<input autoComplete="family-name" name="last" required maxLength={60}/></label>
  <label>Email address<input type="email" autoComplete="email" name="email" required maxLength={254}/></label>
- <label>Phone number<input type="tel" autoComplete="tel" name="phone" required maxLength={28}/></label>
+ <label>Mobile number<input type="tel" autoComplete="tel" name="phone" required maxLength={28}/></label>
  <label>Guest count, including you<select name="count"><option value="1">1 · Just me</option><option value="2">2 · Me and a guest</option></select></label>
- <p>We’ll email arrival details privately to confirmed guests.</p></>:<label>Invitation passcode<input type="password" autoComplete="off" name="code" required maxLength={64}/></label>}
+ <p>We’ll text confirmed guests the address and arrival details on December 30.</p></>:<label>Invitation passcode<input type="password" autoComplete="off" name="code" required maxLength={64}/></label>}
  <button className="btn" disabled={busy}>{busy?"One moment…":open?"Send my RSVP":"Open invitation"}</button>
  </form>}
  <p role="status">{messages[status]}</p>

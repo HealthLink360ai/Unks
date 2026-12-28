@@ -213,8 +213,7 @@ export function HomeEditorial({ now }: { now?: number }) {
             <h2 id="nye-title">{event.name}</h2>
             <p className="nye-date">{event.dateLabel}</p>
             <p>{event.summary}</p>
-            <p>If an invitation reached you, your personal link opens the RSVP. If not, the Guest List hears about the next evening first.</p>
-            <Link className="ed-link" href="/guest-list?interest=events">Hear about the next one</Link>
+            {event.slug==="midnight-at-unkles" && <Link className="btn" style={{position:"relative",marginTop:20}} href="/events/the-year-of-the-goat">RSVP with passcode</Link>}
           </div>
         </section>
       )}

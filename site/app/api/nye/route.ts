@@ -1,6 +1,6 @@
 import {NextResponse} from "next/server";
 import {clean,hashToken,isEmail,supabase} from "@/lib/store";
-import {sendNye} from "@/lib/email";
+
 const reply=(status:string)=>NextResponse.json({status},{headers:{"Cache-Control":"no-store"}});
 export async function POST(req:Request){
  if(!req.headers.get("content-type")?.startsWith("application/json"))return reply("invalid");
@@ -14,13 +14,5 @@ export async function POST(req:Request){
  const ip=req.headers.get("x-vercel-forwarded-for")||req.headers.get("x-real-ip")||"unknown";
  const {data,error}=await db.rpc("nye_reply",{code:b.code,client_id:hashToken(ip),party:register?{first,last,email,phone,count}:null});
  if(error||!data)return reply("offline");
- if(!["attending","waitlisted"].includes(data.status))return reply(data.status);
- const confirmed=data.status==="attending";
- try{
-  if((!confirmed||data.instructions)&&await sendNye(email,first,count,data.instructions)){
-   if(confirmed)await db.from("registrations").update({instructions_sent_at:new Date().toISOString()}).eq("id",data.id);
-   return reply(data.status);
-  }
- }catch{console.error("NYE email pending",data.id)}
- return reply(confirmed?"pending":"waitlisted");
+ return reply(data.status);
 }

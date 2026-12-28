@@ -24,7 +24,7 @@ closed:"RSVPs are closed for this evening.",
 invalid:"Check your name, email, phone number and party size.",
 offline:"We couldn’t reach the guest book. Please try again shortly.",
 attending:"You’re on the list. Check your email for your private arrival instructions.",
-pending:"Your place is saved. We couldn’t send the email yet. Please contact your host for arrival details.",
+pending:"Your place is saved. Your private arrival instructions are pending. If you have questions, contact The Rich Unkle directly.",
 duplicate:"We already have an RSVP for that email. Please contact your host for changes.",
 waitlisted:"You’re on the waitlist. We’ll reach out if room opens up."
 };
